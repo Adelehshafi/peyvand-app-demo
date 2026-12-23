@@ -1,11 +1,26 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#6d5dfc">
-<title>پیوند | رشد واقعی کانال ایتا</title>
+<title>Peyvand · Real Growth for Eitaa Channels</title>
+<meta name="description" content="A coin-based growth app for messaging channels: earn coins, order real members, and views, and manage everything from an admin panel. Interactive demo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Peyvand · Real Growth for Eitaa Channels">
+<meta property="og:description" content="A coin-based growth app for messaging channels: earn coins, order real members, and views, and manage everything from an admin panel. Interactive demo.">
+<meta property="og:image" content="https://adelehshafi.github.io/portfolio/peyvand.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* English by default; Persian with ?lang=fa or the language button. */
+(function () {
+  var l = 'en', q = new URLSearchParams(location.search).get('lang');
+  try { if (localStorage.getItem('peyvand-lang') === 'fa') l = 'fa'; } catch (e) { /* storage blocked */ }
+  if (q === 'fa' || q === 'en') { l = q; try { localStorage.setItem('peyvand-lang', q); } catch (e) { /* storage blocked */ } }
+  document.documentElement.lang = l; document.documentElement.dir = l === 'fa' ? 'rtl' : 'ltr';
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap">
@@ -26,6 +41,8 @@
 }
 html,body{height:100%}
 body{font-family:"Vazirmatn",Tahoma,sans-serif;color:#14162b;background:#eceef8}
+html[lang="en"] body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+html[lang="en"] .intro h1{line-height:1.15;letter-spacing:-1px}
 button,input{font-family:inherit}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 
@@ -163,10 +180,12 @@ main::-webkit-scrollbar{display:none}
 .seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:4px;position:relative;box-shadow:var(--sh)}
 .seg button{flex:1;border:0;background:none;font-weight:700;font-size:14px;color:var(--muted);padding:11px;border-radius:13px;cursor:pointer;position:relative;z-index:1;transition:color .3s;display:flex;align-items:center;justify-content:center;gap:7px}
 .seg button.on{color:#fff}
-.seg .thumb{position:absolute;top:4px;bottom:4px;right:4px;width:calc(50% - 4px);border-radius:13px;background:var(--grad);transition:transform .4s cubic-bezier(.3,.9,.25,1);box-shadow:0 6px 14px rgba(84,96,255,.3)}
-.seg[data-i="1"] .thumb{transform:translateX(-100%)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;inset-inline-start:4px;width:calc(50% - 4px);border-radius:13px;background:var(--grad);transition:transform .4s cubic-bezier(.3,.9,.25,1);box-shadow:0 6px 14px rgba(84,96,255,.3)}
+.seg[data-i="1"] .thumb{transform:translateX(100%)}
+[dir="rtl"] .seg[data-i="1"] .thumb{transform:translateX(-100%)}
 .seg.three .thumb{width:calc((100% - 8px)/3)}
-.seg[data-i="2"] .thumb{transform:translateX(-200%)}
+.seg[data-i="2"] .thumb{transform:translateX(200%)}
+[dir="rtl"] .seg[data-i="2"] .thumb{transform:translateX(-200%)}
 .seg.three button{font-size:13px;gap:5px;padding:11px 4px}
 .segr{font-size:11px;font-weight:800;opacity:.75}
 
@@ -208,10 +227,10 @@ main::-webkit-scrollbar{display:none}
 .f-meta{display:flex;justify-content:space-between;align-items:center}
 .ch-av.xl{width:88px;height:88px;border-radius:30px;font-size:36px;margin:16px auto 12px;box-shadow:0 14px 30px rgba(40,40,120,.18),inset 0 -4px 0 rgba(0,0,0,.08)}
 .f-name{display:block;font-size:20px;font-weight:900;margin-bottom:2px}
-.focus .post{text-align:right}
+.focus .post{text-align:start}
 .f-state{margin-top:18px;min-height:56px}
 .f-state .ok-line{margin-top:0;justify-content:center;padding:17px;font-size:14.5px}
-.f-state .vwait{margin-top:8px;text-align:right}
+.f-state .vwait{margin-top:8px;text-align:start}
 .f-row{display:flex;gap:8px;margin-top:10px}
 .f-row .btn{flex:1}
 .reward.big{font-size:14px;padding:7px 12px}
@@ -237,7 +256,8 @@ main::-webkit-scrollbar{display:none}
 .qty b{font-size:40px;font-weight:900;letter-spacing:-.5px}
 .qty span{color:var(--muted);font-size:14px}
 .range{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:9px;outline:0;margin:14px 0 4px;cursor:pointer;
-  background:linear-gradient(to left,var(--p) var(--f,20%),var(--surface-2) var(--f,20%))}
+  background:linear-gradient(to right,var(--p) var(--f,20%),var(--surface-2) var(--f,20%))}
+[dir="rtl"] .range{background:linear-gradient(to left,var(--p) var(--f,20%),var(--surface-2) var(--f,20%))}
 .range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:7px solid var(--p);box-shadow:0 4px 12px rgba(40,40,120,.25)}
 .range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:7px solid var(--p)}
 .guar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
@@ -272,7 +292,7 @@ main::-webkit-scrollbar{display:none}
 .pack.hot .price{background:var(--grad);color:#fff}
 .badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:11px;font-weight:800;padding:4px 11px;border-radius:999px;white-space:nowrap}
 .badge.gold{background:linear-gradient(135deg,#f6b73c,#e8830c)}
-.pack.wide{grid-column:1/-1;display:flex;align-items:center;gap:14px;text-align:right;padding:18px}
+.pack.wide{grid-column:1/-1;display:flex;align-items:center;gap:14px;text-align:start;padding:18px}
 .pack.wide .coins{margin:0;width:76px}
 .pack.wide .price{margin:0;padding:10px 14px}
 
@@ -302,10 +322,12 @@ main::-webkit-scrollbar{display:none}
 .li>.ic{color:var(--muted)}
 .li span{flex:1;font-size:14px;font-weight:600}
 .li .chev{color:var(--muted);width:18px;height:18px}
+[dir="ltr"] .chev{transform:scaleX(-1)}
 .switch{width:48px;height:29px;border-radius:999px;background:var(--line);position:relative;transition:background-color .3s;flex:none}
-.switch::after{content:"";position:absolute;top:3px;right:3px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .35s cubic-bezier(.3,.9,.3,1.2)}
+.switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .35s cubic-bezier(.3,.9,.3,1.2)}
 .switch.on{background:var(--p)}
-.switch.on::after{transform:translateX(-19px)}
+.switch.on::after{transform:translateX(19px)}
+[dir="rtl"] .switch.on::after{transform:translateX(-19px)}
 
 /* tab bar */
 .tabbar{position:absolute;left:12px;right:12px;bottom:14px;height:72px;border-radius:26px;background:var(--surface);background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7);border:1px solid var(--line);box-shadow:0 14px 34px rgba(20,24,70,.16);display:flex;align-items:center;padding:0 4px;z-index:20}
@@ -336,7 +358,7 @@ main::-webkit-scrollbar{display:none}
 .opt small{font-size:11.5px;color:var(--muted)}
 .sheet .acts{display:flex;gap:10px;margin-top:18px}
 .sheet .acts .btn{flex:1}
-.rules{font-size:13px;line-height:2.1;color:var(--muted);padding-right:18px;margin-top:12px}
+.rules{font-size:13px;line-height:2.1;color:var(--muted);padding:0;padding-inline-start:18px;margin-top:12px}
 .rules li{margin-bottom:6px}
 .notif{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
 .notif:first-of-type{border-top:0}
@@ -354,6 +376,7 @@ main::-webkit-scrollbar{display:none}
 .splash.out{opacity:0;visibility:hidden}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 
+@media (min-width:561px){.js-lang{display:none}}
 @media (max-width:560px){
   body{background:var(--bg)}
   .stage{padding:0;display:block;min-height:0;background:none}
@@ -374,36 +397,38 @@ main::-webkit-scrollbar{display:none}
 <body>
 <div class="stage">
   <section class="intro">
-    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b5cff"/><stop offset=".55" stop-color="#4f74ff"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><rect width="48" height="48" rx="15" fill="url(#lg0)"/><circle cx="19" cy="24" r="8.2" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="29" cy="24" r="8.2" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3.6"/></svg>پیوند</div>
-    <h1>رشد <em>واقعی</em> کانال ایتا، با سکه‌ای که خودت جمع می‌کنی</h1>
-    <p>کاربران واقعی در کانال‌ها و گروه‌ها عضو می‌شوند و پست‌ها را می‌بینند، سکه می‌گیرند و با آن برای کانال و گروه خودشان ممبر و بازدید سفارش می‌دهند. شفاف، امن و منصفانه.</p>
+    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b5cff"/><stop offset=".55" stop-color="#4f74ff"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><rect width="48" height="48" rx="15" fill="url(#lg0)"/><circle cx="19" cy="24" r="8.2" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="29" cy="24" r="8.2" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3.6"/></svg><tr-text data-fa="پیوند">Peyvand</tr-text></div>
+    <h1><tr-text data-fa="رشد">Get</tr-text> <em data-fa="واقعی">real</em> <tr-text data-fa="کانال ایتا، با سکه‌ای که خودت جمع می‌کنی">growth for your Eitaa channel with coins you earn</tr-text></h1>
+    <p data-fa="کاربران واقعی در کانال‌ها و گروه‌ها عضو می‌شوند و پست‌ها را می‌بینند، سکه می‌گیرند و با آن برای کانال و گروه خودشان ممبر و بازدید سفارش می‌دهند. شفاف، امن و منصفانه.">Real people join channels and groups, view posts, and earn coins. They spend those coins to get members and views for their own channels and groups. Transparent, secure, and fair.</p>
     <ul class="points">
-      <li><svg class="ic sm" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg>سکه از کانال، گروه و بازدید</li>
-      <li><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>سفارش ممبر و ویو</li>
-      <li><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>جایزه‌ی روزانه و مأموریت</li>
-      <li><svg class="ic sm" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>دعوت دوستان با پاداش</li>
-      <li><svg class="ic sm" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>انتقال سکه بین کاربران</li>
-      <li><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>ضدتقلب و کاربر واقعی</li>
+      <li><svg class="ic sm" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg><tr-text data-fa="سکه از کانال، گروه و بازدید">Coins for joining and viewing</tr-text></li>
+      <li><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><tr-text data-fa="سفارش ممبر و ویو">Member and view orders</tr-text></li>
+      <li><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><tr-text data-fa="جایزه‌ی روزانه و مأموریت">Daily rewards and missions</tr-text></li>
+      <li><svg class="ic sm" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><tr-text data-fa="دعوت دوستان با پاداش">Referral rewards</tr-text></li>
+      <li><svg class="ic sm" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg><tr-text data-fa="انتقال سکه بین کاربران">Coin transfers between users</tr-text></li>
+      <li><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><tr-text data-fa="ضدتقلب و کاربر واقعی">Fraud protection, real users only</tr-text></li>
     </ul>
     <div class="cta">
-      <a class="btn btn-dark" href="admin.html"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>مشاهده‌ی پنل مدیریت</a>
-      <span class="btn btn-ghost" style="background:#fff">نسخه‌ی اندروید: بازار و مایکت</span>
+      <a class="btn btn-dark" href="admin.html"><svg class="ic sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><tr-text data-fa="مشاهده‌ی پنل مدیریت">View the admin panel</tr-text></a>
+      <span class="btn btn-ghost" style="background:#fff" data-fa="نسخه‌ی اندروید: بازار و مایکت">Android: Cafe Bazaar and Myket</span>
+      <button class="btn btn-ghost" style="background:#fff" id="langBtn" type="button" lang="fa">فارسی</button>
     </div>
-    <div class="demo-note"><svg class="ic xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>نسخه‌ی نمایشی رابط کاربری؛ داده‌ها ساختگی هستند. روی موبایل تمام‌صفحه باز می‌شود.</div>
+    <div class="demo-note"><svg class="ic xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><tr-text data-fa="نسخه‌ی نمایشی رابط کاربری؛ داده‌ها ساختگی هستند. روی موبایل تمام‌صفحه باز می‌شود.">Interface demo with sample data. Opens full screen on phones. Eitaa is a popular messaging app in Iran.</tr-text></div>
   </section>
 
   <div class="device">
     <div class="app" id="app">
-      <div class="splash" id="splash"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="rgba(255,255,255,.16)"/><circle cx="19" cy="24" r="8.2" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="29" cy="24" r="8.2" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3.6"/></svg><b>پیوند</b><small>رشد واقعی کانال ایتا</small></div>
+      <div class="splash" id="splash"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="rgba(255,255,255,.16)"/><circle cx="19" cy="24" r="8.2" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="29" cy="24" r="8.2" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3.6"/></svg><b data-fa="پیوند">Peyvand</b><small data-fa="رشد واقعی کانال ایتا">Real growth for Eitaa channels</small></div>
       <div class="status"><span class="js-time">9:41</span><span class="r">
         <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
         <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.3-1.4A10.3 10.3 0 0 0 8 .3 10.3 10.3 0 0 0 .7 3.2L2 4.6a8.4 8.4 0 0 1 6-2.4Zm0 3.7c1.3 0 2.5.5 3.4 1.3l1.3-1.4A6.7 6.7 0 0 0 8 4a6.7 6.7 0 0 0-4.7 1.8l1.3 1.4C5.5 6.4 6.7 5.9 8 5.9Zm0 3.6c.5 0 1 .2 1.3.5L8 11.6 6.7 10c.3-.3.8-.5 1.3-.5Z"/></svg>
         <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2Z" opacity=".45"/></svg></span></div>
       <header class="top">
-        <div class="avatar">ن</div>
-        <div class="hello"><small class="js-greet">روز بخیر</small><b>کاربر نمونه</b></div>
-        <button class="coinpill" data-act="go" data-to="shop" aria-label="موجودی سکه"><i class="coin js-pillcoin"></i><span class="js-pill">۰</span></button>
-        <button class="iconbtn" data-act="notifs" aria-label="اعلان‌ها"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="dot"></i></button>
+        <div class="avatar" data-fa="ن">D</div>
+        <div class="hello"><small class="js-greet" data-fa="روز بخیر">Good afternoon</small><b data-fa="کاربر نمونه">Demo User</b></div>
+        <button class="coinpill" data-act="go" data-to="shop" aria-label="Coin balance" data-fa-aria-label="موجودی سکه"><i class="coin js-pillcoin"></i><span class="js-pill" data-fa="۰">0</span></button>
+        <button class="iconbtn js-lang" data-act="lang" type="button" style="font-weight:800;font-size:13px"></button>
+        <button class="iconbtn" data-act="notifs" aria-label="Notifications" data-fa-aria-label="اعلان‌ها"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="dot"></i></button>
       </header>
       <main id="main">
         <section class="screen on" id="s-home"></section>
@@ -413,11 +438,11 @@ main::-webkit-scrollbar{display:none}
         <section class="screen" id="s-profile"></section>
       </main>
       <nav class="tabbar" id="tabbar">
-        <button class="tab on" data-act="go" data-to="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>خانه</button>
-        <button class="tab" data-act="go" data-to="earn"><svg class="ic" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>سکه‌گیری</button>
-        <button class="tab fab" data-act="go" data-to="order" aria-label="ثبت سفارش"><span class="fw"><svg class="ic" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M12 5v14M5 12h14"/></svg></span>سفارش</button>
-        <button class="tab" data-act="go" data-to="shop"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>فروشگاه</button>
-        <button class="tab" data-act="go" data-to="profile"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>پروفایل</button>
+        <button class="tab on" data-act="go" data-to="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><tr-text data-fa="خانه">Home</tr-text></button>
+        <button class="tab" data-act="go" data-to="earn"><svg class="ic" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><tr-text data-fa="سکه‌گیری">Earn</tr-text></button>
+        <button class="tab fab" data-act="go" data-to="order" aria-label="Place an order" data-fa-aria-label="ثبت سفارش"><span class="fw"><svg class="ic" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M12 5v14M5 12h14"/></svg></span><tr-text data-fa="سفارش">Order</tr-text></button>
+        <button class="tab" data-act="go" data-to="shop"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><tr-text data-fa="فروشگاه">Shop</tr-text></button>
+        <button class="tab" data-act="go" data-to="profile"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><tr-text data-fa="پروفایل">Profile</tr-text></button>
       </nav>
       <div class="sheet-bg" id="sheetbg" data-act="close"></div>
       <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
@@ -427,9 +452,29 @@ main::-webkit-scrollbar{display:none}
 </div>
 
 <script>
+/* ---------- language: English text lives in the page, Persian in data-fa ---------- */
+const LANG_KEY = 'peyvand-lang', TITLES = {"en": "Peyvand · Real Growth for Eitaa Channels", "fa": "پیوند | رشد واقعی کانال ایتا"};
+let lang = document.documentElement.lang === 'fa' ? 'fa' : 'en';
+const T = (en, fa) => (lang === 'fa' ? fa : en);
+const LANG_ATTRS = ['aria-label', 'placeholder', 'title', 'alt'];
+function applyText() {
+  document.documentElement.lang = lang; document.documentElement.dir = T('ltr', 'rtl'); document.title = TITLES[lang];
+  document.querySelectorAll('[data-fa]').forEach(el => { el._en ??= el.textContent; el.textContent = T(el._en, el.dataset.fa); });
+  LANG_ATTRS.forEach(a => document.querySelectorAll(`[data-fa-${a}]`).forEach(el => {
+    const k = '_en_' + a; el[k] ??= el.getAttribute(a); el.setAttribute(a, T(el[k], el.getAttribute('data-fa-' + a))); }));
+  const b = document.getElementById('langBtn'); b.textContent = T('فارسی', 'English'); b.lang = T('fa', 'en');
+}
+function switchLang() {
+  lang = T('fa', 'en');
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* storage blocked */ }
+  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const fa=n=>Number(n).toLocaleString('fa-IR');
-const faD=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const fa=n=>Number(n).toLocaleString(T('en-US','fa-IR'));
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+/* Prices: US dollars in English, toman in Persian. */
+const mon=(n,st='')=>T('$'+Number(n).toFixed(2),fa(n)+` <small${st}>تومان</small>`);
+const faD=s=>lang==='en'?String(s):String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const I={
   home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
   coins:'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
@@ -475,50 +520,50 @@ const plus=n=>`<span class="ltr">+${fa(n)}</span>`;
 /* ---------- state (demo data) ---------- */
 let saved={};try{saved=JSON.parse(localStorage.getItem('pv-demo')||'{}')}catch(e){}
 const S={coins:4860,pending:36,done:35,limit:100,mt:6,streak:3,claimed:false,invites:4,earned:8420,spent:7180,
-  em:0,om:0,cat:'همه',qty:500,posts:1,link:'',pay:0,disc:0,theme:saved.theme||'light',notif:true,mclaimed:{2:true},
+  em:0,om:0,cat:T('See all','همه'),qty:500,posts:1,link:'',pay:0,disc:0,theme:saved.theme||'light',notif:true,mclaimed:{2:true},
   orders:[
-    {id:2391,name:'دنیای عکاسی',type:'channel',qty:1000,done:640,st:'run'},
-    {id:2388,name:'گروه عکاسان',type:'group',qty:300,done:115,st:'run'},
-    {id:2384,name:'دنیای عکاسی',type:'view',qty:2000,done:2000,st:'done'}],
+    {id:2391,name:T('Photography World','دنیای عکاسی'),type:'channel',qty:1000,done:640,st:'run'},
+    {id:2388,name:T('Photographers Group','گروه عکاسان'),type:'group',qty:300,done:115,st:'run'},
+    {id:2384,name:T('Photography World','دنیای عکاسی'),type:'view',qty:2000,done:2000,st:'done'}],
   hist:[
-    {t:'عضویت در «فناوری روز»',a:4,d:'۱۲ دقیقه پیش',k:'earn'},
-    {t:'جایزه‌ی روزانه‌ی روز سوم',a:20,d:'امروز، ۸:۱۵',k:'gift'},
-    {t:'سفارش ۱٬۰۰۰ ممبر',a:-5000,d:'دیروز',k:'order'},
-    {t:'خرید بسته‌ی ۳٬۰۰۰ سکه',a:3600,d:'دیروز',k:'buy'},
-    {t:'پاداش دعوت «مریم»',a:100,d:'۲ روز پیش',k:'ref'},
-    {t:'انتقال به کاربر ۵۱۲۰۴',a:-200,d:'۳ روز پیش',k:'send'}]};
-const KL={channel:'کانال',group:'گروه',view:'پست'};
-const TL={channel:'ممبر کانال',group:'ممبر گروه',view:'بازدید'};
+    {t:T('Joined “Tech Today”','عضویت در «فناوری روز»'),a:4,d:T('12 minutes ago','۱۲ دقیقه پیش'),k:'earn'},
+    {t:T('Daily reward, day 3','جایزه‌ی روزانه‌ی روز سوم'),a:20,d:T('Today, 8:15 AM','امروز، ۸:۱۵'),k:'gift'},
+    {t:T('Order: 1,000 members','سفارش ۱٬۰۰۰ ممبر'),a:-5000,d:T('Yesterday','دیروز'),k:'order'},
+    {t:T('Bought the 3,000-coin pack','خرید بسته‌ی ۳٬۰۰۰ سکه'),a:3600,d:T('Yesterday','دیروز'),k:'buy'},
+    {t:T('Referral reward: Maryam','پاداش دعوت «مریم»'),a:100,d:T('2 days ago','۲ روز پیش'),k:'ref'},
+    {t:T('Transfer to user 51204','انتقال به کاربر ۵۱۲۰۴'),a:-200,d:T('3 days ago','۳ روز پیش'),k:'send'}]};
+const KL={channel:T('channel','کانال'),group:T('group','گروه'),view:T('post','پست')};
+const TL={channel:T('channel members','ممبر کانال'),group:T('group members','ممبر گروه'),view:T('views','بازدید')};
 const KINDS=['channel','group','view'];
 const P={
  channel:[
-  {id:1,name:'آشپزی با مهتاب',members:18400,reward:5},
-  {id:2,name:'فناوری روز',members:52300,reward:5},
-  {id:3,name:'کتاب‌خوان',members:9100,reward:5},
-  {id:4,name:'زبان انگلیسی در ۵ دقیقه',members:31700,reward:5},
-  {id:5,name:'دکوراسیون خانه',members:12600,reward:5},
-  {id:6,name:'سفرنامه ایران',members:7800,reward:5},
-  {id:7,name:'بازار موبایل',members:24900,reward:5},
-  {id:8,name:'ورزش در خانه',members:15200,reward:5},
-  {id:9,name:'اخبار اقتصادی',members:40100,reward:5}],
+  {id:1,name:T('Cooking with Mahtab','آشپزی با مهتاب'),members:18400,reward:5},
+  {id:2,name:T('Tech Today','فناوری روز'),members:52300,reward:5},
+  {id:3,name:T('Bookworm','کتاب‌خوان'),members:9100,reward:5},
+  {id:4,name:T('English in 5 Minutes','زبان انگلیسی در ۵ دقیقه'),members:31700,reward:5},
+  {id:5,name:T('Home Decor','دکوراسیون خانه'),members:12600,reward:5},
+  {id:6,name:T('Iran Travel Diary','سفرنامه ایران'),members:7800,reward:5},
+  {id:7,name:T('Mobile Market','بازار موبایل'),members:24900,reward:5},
+  {id:8,name:T('Home Workouts','ورزش در خانه'),members:15200,reward:5},
+  {id:9,name:T('Business News','اخبار اقتصادی'),members:40100,reward:5}],
  group:[
-  {id:51,name:'گفت‌وگوی برنامه‌نویس‌ها',members:3400,reward:4},
-  {id:52,name:'مادران و کودکان',members:5100,reward:4},
-  {id:53,name:'بازار دست‌دوم',members:8900,reward:4},
-  {id:54,name:'حلقه‌ی کتاب‌خوانی',members:1900,reward:4},
-  {id:55,name:'هم‌سفر شو',members:2600,reward:4},
-  {id:56,name:'عکاسان آماتور',members:4300,reward:4}],
+  {id:51,name:T('Developer Chat','گفت‌وگوی برنامه‌نویس‌ها'),members:3400,reward:4},
+  {id:52,name:T('Moms and Kids','مادران و کودکان'),members:5100,reward:4},
+  {id:53,name:T('Secondhand Market','بازار دست‌دوم'),members:8900,reward:4},
+  {id:54,name:T('Book Club','حلقه‌ی کتاب‌خوانی'),members:1900,reward:4},
+  {id:55,name:T('Travel Buddies','هم‌سفر شو'),members:2600,reward:4},
+  {id:56,name:T('Amateur Photographers','عکاسان آماتور'),members:4300,reward:4}],
  view:[
-  {id:101,name:'فناوری روز',ago:'۸ دقیقه پیش',text:'پنج قابلیت تازه‌ی گوشی‌های امسال که شاید از آن‌ها خبر نداشته باشید؛ شماره‌ی سه واقعاً کاربردی است…',reward:1,secs:5},
-  {id:102,name:'آشپزی با مهتاب',ago:'۲۵ دقیقه پیش',text:'دستور کامل کیک خیس شکلاتی بدون فر، فقط با ۵ قلم مواد که در هر آشپزخانه‌ای پیدا می‌شود.',reward:1,secs:5},
-  {id:103,name:'سفرنامه ایران',ago:'۱ ساعت پیش',text:'روستای پلکانی ماسوله در پاییز؛ بهترین زمان سفر، اقامتگاه‌ها و هزینه‌ی تقریبی سفر دو روزه.',reward:1,secs:5},
-  {id:104,name:'اخبار اقتصادی',ago:'۲ ساعت پیش',text:'خلاصه‌ی بازار امروز در یک نگاه: طلا، سکه و شاخص بورس؛ همراه با نمودار هفتگی.',reward:1,secs:5}]};
-const PACKS=[{c:500,b:0,p:29000},{c:1200,b:10,p:59000},{c:3000,b:20,p:139000,hot:'پرفروش‌ترین'},{c:7000,b:30,p:299000,gold:'به‌صرفه'},{c:15000,b:40,p:590000,wide:1}];
+  {id:101,name:T('Tech Today','فناوری روز'),ago:T('8 minutes ago','۸ دقیقه پیش'),text:T('Five new features in this year’s phones that you may have missed. Number three is genuinely useful…','پنج قابلیت تازه‌ی گوشی‌های امسال که شاید از آن‌ها خبر نداشته باشید؛ شماره‌ی سه واقعاً کاربردی است…'),reward:1,secs:5},
+  {id:102,name:T('Cooking with Mahtab','آشپزی با مهتاب'),ago:T('25 minutes ago','۲۵ دقیقه پیش'),text:T('The full recipe for a moist, no-bake chocolate cake with just five ingredients found in any kitchen.','دستور کامل کیک خیس شکلاتی بدون فر، فقط با ۵ قلم مواد که در هر آشپزخانه‌ای پیدا می‌شود.'),reward:1,secs:5},
+  {id:103,name:T('Iran Travel Diary','سفرنامه ایران'),ago:T('1 hour ago','۱ ساعت پیش'),text:T('The terraced village of Masuleh in the fall: the best time to go, where to stay, and what a two-day trip costs.','روستای پلکانی ماسوله در پاییز؛ بهترین زمان سفر، اقامتگاه‌ها و هزینه‌ی تقریبی سفر دو روزه.'),reward:1,secs:5},
+  {id:104,name:T('Business News','اخبار اقتصادی'),ago:T('2 hours ago','۲ ساعت پیش'),text:T('Today’s markets at a glance: gold, coins, and the stock index, with a weekly chart.','خلاصه‌ی بازار امروز در یک نگاه: طلا، سکه و شاخص بورس؛ همراه با نمودار هفتگی.'),reward:1,secs:5}]};
+const PACKS=[{c:500,b:0,p:T(.99,29000)},{c:1200,b:10,p:T(1.99,59000)},{c:3000,b:20,p:T(4.99,139000),hot:T('Best seller','پرفروش‌ترین')},{c:7000,b:30,p:T(9.99,299000),gold:T('Best value','به‌صرفه')},{c:15000,b:40,p:T(19.99,590000),wide:1}];
 const DAILY=[10,15,20,25,30,40,100];
 const MISSIONS=[
-  {t:'۱۰ کار امروز انجام بده',n:()=>S.mt,of:10,r:30,ic:'target',c:'#6352f5'},
-  {t:'یک دوست دعوت کن',n:()=>0,of:1,r:100,ic:'userplus',c:'#ec4899'},
-  {t:'اولین سفارش این هفته',n:()=>1,of:1,r:20,ic:'zap',c:'#0f9e8e'}];
+  {t:T('Complete 10 tasks today','۱۰ کار امروز انجام بده'),n:()=>S.mt,of:10,r:30,ic:'target',c:'#6352f5'},
+  {t:T('Invite a friend','یک دوست دعوت کن'),n:()=>0,of:1,r:100,ic:'userplus',c:'#ec4899'},
+  {t:T('First order of the week','اولین سفارش این هفته'),n:()=>1,of:1,r:20,ic:'zap',c:'#0f9e8e'}];
 const RATE={channel:6,group:5,view:2};
 
 /* ---------- helpers ---------- */
@@ -535,115 +580,116 @@ function fly(from,n=5,cb){const app=$('#app'),a=app.getBoundingClientRect(),f=fr
       mx=(x0+x1)/2+(Math.random()*90-45),my=Math.min(y0,y1)-40-Math.random()*50;
     c.animate([{transform:`translate(${x0}px,${y0}px) scale(.4)`,opacity:0},{transform:`translate(${x0}px,${y0-26}px) scale(1.15)`,opacity:1,offset:.18},{transform:`translate(${mx}px,${my}px) scale(1)`,offset:.6},{transform:`translate(${x1}px,${y1}px) scale(.85)`,opacity:1}],
       {duration:820,delay:k*55,easing:'cubic-bezier(.55,0,.35,1)',fill:'both'}).onfinish=()=>{c.remove();pulse();if(k===n-1&&cb)cb()}}}
-function addHist(t,a,k){S.hist.unshift({t,a,d:'همین الان',k})}
-function stChip(st){return st==='run'?'<span class="st st-run"><i></i>در حال انجام</span>':st==='done'?'<span class="st st-done">'+ic('check','xs')+'تکمیل شد</span>':'<span class="st st-q"><i></i>در صف شروع</span>'}
+function addHist(t,a,k){S.hist.unshift({t,a,d:T('Just now','همین الان'),k})}
+function stChip(st){return st==='run'?'<span class="st st-run"><i></i>'+T('In progress','در حال انجام')+'</span>':st==='done'?'<span class="st st-done">'+ic('check','xs')+T('Completed','تکمیل شد')+'</span>':'<span class="st st-q"><i></i>'+T('Queued','در صف شروع')+'</span>'}
 const HK={earn:['coins','#6352f5'],gift:['gift','#e8830c'],order:['send','#e5484d'],buy:['bag','#119a4e'],ref:['userplus','#ec4899'],send:['send','#0ea5e9']};
 const txRow=h=>`<div class="tx"><div class="t-ic" style="background:${HK[h.k][1]}1c;color:${HK[h.k][1]}">${ic(HK[h.k][0],'sm')}</div><div class="grow"><b>${h.t}</b><small>${h.d}</small></div><span class="amt ${h.a>0?'p':'n'}">${h.a>0?'+':'−'}${fa(Math.abs(h.a))}</span></div>`;
-const ordItem=(o,i)=>`<div class="card ord-card" data-oid="${o.id}"><div class="ord">${av(o.name,i+3)}<div class="grow meta"><b><bdi>${o.name}</bdi></b><small>${TL[o.type]}<i class="sep"></i>کد ${faD(o.id)}</small></div>${stChip(o.st)}</div>
-  <div class="bar"><i style="width:${o.done/o.qty*100}%"></i></div><div class="ord-f"><span class="js-prog">${fa(o.done)} از ${fa(o.qty)}</span><span>فقط کاربر واقعی</span></div></div>`;
+const ordItem=(o,i)=>`<div class="card ord-card" data-oid="${o.id}"><div class="ord">${av(o.name,i+3)}<div class="grow meta"><b><bdi>${o.name}</bdi></b><small>${cap(TL[o.type])}<i class="sep"></i>${T('Order no. ','کد ')}${faD(o.id)}</small></div>${stChip(o.st)}</div>
+  <div class="bar"><i style="width:${o.done/o.qty*100}%"></i></div><div class="ord-f"><span class="js-prog">${fa(o.done)}${T(' of ',' از ')}${fa(o.qty)}</span><span>${T('Real users only','فقط کاربر واقعی')}</span></div></div>`;
 
 /* ---------- screens ---------- */
 const R={
 home(){
   const active=S.orders.filter(o=>o.st!=='done');
-  return `<div class="balance"><div class="lbl"><span>موجودی سکه</span><span class="chip-glass">${ic('star','xs')}سطح نقره‌ای</span></div>
+  return `<div class="balance"><div class="lbl"><span>${T('Coin balance','موجودی سکه')}</span><span class="chip-glass">${ic('star','xs')}${T('Silver level','سطح نقره‌ای')}</span></div>
     <div class="amt">${coin('lg')}<span class="js-bal">${fa(S.coins)}</span></div>
-    <span class="chip-glass">${ic('clock','xs')}<span class="js-pend">${fa(S.pending)}</span> سکه تا ۲۴ ساعت دیگر قطعی می‌شود</span>
-    <div class="acts"><button class="btn btn-w" data-act="go" data-to="earn">${ic('coins','sm')}سکه بگیر</button><button class="btn btn-g" data-act="go" data-to="shop">${ic('bag','sm')}خرید سکه</button></div></div>
-  <div class="quick">${[['earn','coins','سکه‌گیری','#6352f5'],['order','plus','ثبت سفارش','#0f9e8e'],['transfer','send','انتقال سکه','#0ea5e9'],['invite','userplus','دعوت دوستان','#ec4899']]
+    <span class="chip-glass">${ic('clock','xs')}<span class="js-pend">${fa(S.pending)}</span>${T(' coins will be finalized within 24 hours',' سکه تا ۲۴ ساعت دیگر قطعی می‌شود')}</span>
+    <div class="acts"><button class="btn btn-w" data-act="go" data-to="earn">${ic('coins','sm')}${T('Earn coins','سکه بگیر')}</button><button class="btn btn-g" data-act="go" data-to="shop">${ic('bag','sm')}${T('Buy coins','خرید سکه')}</button></div></div>
+  <div class="quick">${[['earn','coins',T('Earn coins','سکه‌گیری'),'#6352f5'],['order','plus',T('Place order','ثبت سفارش'),'#0f9e8e'],['transfer','send',T('Transfer coins','انتقال سکه'),'#0ea5e9'],['invite','userplus',T('Invite friends','دعوت دوستان'),'#ec4899']]
     .map(([a,i,t,c])=>`<button class="q" data-act="${a==='transfer'||a==='invite'?a:'go'}" data-to="${a}"><span class="qi" style="background:${c}1a;color:${c}">${ic(i)}</span>${t}</button>`).join('')}</div>
-  <div class="card sec"><div class="row-h"><div><h3>جایزه‌ی روزانه</h3><small>${fa(S.streak)} روز پشت سر هم وارد شده‌ای</small></div><span class="reward">${ic('gift','xs')}روز هفتم ${fa(100)}</span></div>
-    <div class="days">${DAILY.map((v,i)=>`<div class="day ${i<S.streak?'done':''} ${i===S.streak&&!S.claimed?'today':''} ${i===6?'big':''}">روز ${fa(i+1)}<b>${i<S.streak?ic('check','xs'):fa(v)}</b></div>`).join('')}</div>
-    <button class="btn ${S.claimed?'btn-ghost':'btn-p'} w100 js-claim" data-act="claim" ${S.claimed?'disabled':''}>${S.claimed?ic('check','sm')+'جایزه‌ی امروز را گرفتی؛ فردا برگرد':ic('gift','sm')+'دریافت '+fa(DAILY[S.streak])+' سکه‌ی امروز'}</button></div>
-  <div class="sec-h"><h3>مأموریت‌های امروز</h3><a data-act="go" data-to="earn">انجام کارها</a></div>
+  <div class="card sec"><div class="row-h"><div><h3>${T('Daily reward','جایزه‌ی روزانه')}</h3><small>${fa(S.streak)}${T(' days in a row',' روز پشت سر هم وارد شده‌ای')}</small></div><span class="reward">${ic('gift','xs')}${T('Day 7: ','روز هفتم ')}${fa(100)}</span></div>
+    <div class="days">${DAILY.map((v,i)=>`<div class="day ${i<S.streak?'done':''} ${i===S.streak&&!S.claimed?'today':''} ${i===6?'big':''}">${T('Day ','روز ')}${fa(i+1)}<b>${i<S.streak?ic('check','xs'):fa(v)}</b></div>`).join('')}</div>
+    <button class="btn ${S.claimed?'btn-ghost':'btn-p'} w100 js-claim" data-act="claim" ${S.claimed?'disabled':''}>${S.claimed?ic('check','sm')+T('Claimed today. Come back tomorrow!','جایزه‌ی امروز را گرفتی؛ فردا برگرد'):ic('gift','sm')+T(`Claim today’s ${fa(DAILY[S.streak])} coins`,`دریافت ${fa(DAILY[S.streak])} سکه‌ی امروز`)}</button></div>
+  <div class="sec-h"><h3>${T('Today’s missions','مأموریت‌های امروز')}</h3><a data-act="go" data-to="earn">${T('Go to tasks','انجام کارها')}</a></div>
   <div class="card">${MISSIONS.map((m,i)=>{const n=Math.min(m.n(),m.of),full=n>=m.of,cl=S.mclaimed[i];return `<div class="mission"><div class="m-ic" style="background:${m.c}1a;color:${m.c}">${ic(m.ic)}</div>
-    <div class="grow m-body"><div class="row-h"><b>${m.t}</b>${cl?'<span class="st st-done">'+ic('check','xs')+'گرفتی</span>':full?`<button class="btn btn-p mini" data-act="mclaim" data-i="${i}">دریافت ${fa(m.r)}</button>`:`<span class="reward">${plus(m.r)}${coin('xs')}</span>`}</div>
-    <div class="bar"><i style="width:${n/m.of*100}%"></i></div><small class="sub">${fa(n)} از ${fa(m.of)}</small></div></div>`}).join('')}</div>
-  <div class="sec-h"><h3>سفارش‌های فعال</h3><a data-act="go" data-to="order">همه</a></div>
-  ${active.length?active.map(ordItem).join(''):`<div class="card empty">${ic('send','lg')}<br>سفارش فعالی نداری.<br><button class="btn btn-s" data-act="go" data-to="order">ثبت اولین سفارش</button></div>`}
-  <div class="trust"><div>${ic('users')}فقط کاربر واقعی</div><div>${ic('zap')}شروع سریع سفارش</div><div>${ic('headset')}پشتیبانی همیشگی</div></div>`;
+    <div class="grow m-body"><div class="row-h"><b>${m.t}</b>${cl?'<span class="st st-done">'+ic('check','xs')+T('Claimed','گرفتی')+'</span>':full?`<button class="btn btn-p mini" data-act="mclaim" data-i="${i}">${T('Claim ','دریافت ')}${fa(m.r)}</button>`:`<span class="reward">${plus(m.r)}${coin('xs')}</span>`}</div>
+    <div class="bar"><i style="width:${n/m.of*100}%"></i></div><small class="sub">${fa(n)}${T(' of ',' از ')}${fa(m.of)}</small></div></div>`}).join('')}</div>
+  <div class="sec-h"><h3>${T('Active orders','سفارش‌های فعال')}</h3><a data-act="go" data-to="order">${T('See all','همه')}</a></div>
+  ${active.length?active.map(ordItem).join(''):`<div class="card empty">${ic('send','lg')}<br>${T('You have no active orders.','سفارش فعالی نداری.')}<br><button class="btn btn-s" data-act="go" data-to="order">${T('Place your first order','ثبت اولین سفارش')}</button></div>`}
+  <div class="trust"><div>${ic('users')}${T('Real users only','فقط کاربر واقعی')}</div><div>${ic('zap')}${T('Fast order start','شروع سریع سفارش')}</div><div>${ic('headset')}${T('24/7 support','پشتیبانی همیشگی')}</div></div>`;
 },
 earn(){
   const k=KINDS[S.em],list=P[k],t=list[0];
-  const head=`<h2 class="title">سکه‌گیری</h2>
-  <div class="seg three" data-i="${S.em}"><i class="thumb"></i>${KINDS.map((x,i)=>`<button class="${S.em===i?'on':''}" data-act="em" data-i="${i}">${ic(['users','chat','eye'][i],'sm')}${['کانال','گروه','بازدید'][i]}<small class="segr">${plus(P[x][0]?P[x][0].reward:[5,4,1][i])}</small></button>`).join('')}</div>
-  <div class="card limit"><div class="ring" style="--v:${S.done/S.limit*100}"><span class="js-done">${fa(S.done)}</span></div><div class="grow"><b>${fa(S.done)} از ${fa(S.limit)} کار امروز</b><small>سقف روزانه کیفیت اعضا را بالا نگه می‌دارد و جلوی تقلب را می‌گیرد.</small></div></div>`;
-  if(!t)return head+`<div class="card empty" style="margin-top:18px"><div class="big-ic" style="background:var(--ok-soft);color:var(--ok)">${ic('check','lg')}</div><b style="color:var(--text)">همه‌ی کارهای این بخش را انجام دادی!</b><br>کارهای تازه هر چند دقیقه اضافه می‌شوند.<br><button class="btn btn-s" style="margin-top:10px" data-act="refill">${ic('refresh','sm')}بارگذاری کارهای جدید</button></div>`;
+  const head=`<h2 class="title">${T('Earn coins','سکه‌گیری')}</h2>
+  <div class="seg three" data-i="${S.em}"><i class="thumb"></i>${KINDS.map((x,i)=>`<button class="${S.em===i?'on':''}" data-act="em" data-i="${i}">${ic(['users','chat','eye'][i],'sm')}${[T('Channel','کانال'),T('Group','گروه'),T('Views','بازدید')][i]}<small class="segr">${plus(P[x][0]?P[x][0].reward:[5,4,1][i])}</small></button>`).join('')}</div>
+  <div class="card limit"><div class="ring" style="--v:${S.done/S.limit*100}"><span class="js-done">${fa(S.done)}</span></div><div class="grow"><b>${fa(S.done)}${T(' of ',' از ')}${fa(S.limit)}${T(' tasks today',' کار امروز')}</b><small>${T('The daily limit keeps member quality high and helps prevent fraud.','سقف روزانه کیفیت اعضا را بالا نگه می‌دارد و جلوی تقلب را می‌گیرد.')}</small></div></div>`;
+  if(!t)return head+`<div class="card empty" style="margin-top:18px"><div class="big-ic" style="background:var(--ok-soft);color:var(--ok)">${ic('check','lg')}</div><b style="color:var(--text)">${T('You’ve finished every task here!','همه‌ی کارهای این بخش را انجام دادی!')}</b><br>${T('New tasks are added every few minutes.','کارهای تازه هر چند دقیقه اضافه می‌شوند.')}<br><button class="btn btn-s" style="margin-top:10px" data-act="refill">${ic('refresh','sm')}${T('Load new tasks','بارگذاری کارهای جدید')}</button></div>`;
   return head+`<div class="deck">${list.length>1?'<i class="deck-sh"></i>':''}${list.length>2?'<i class="deck-sh s2"></i>':''}${focusCard(t,list.length,k)}</div>
-  <div class="note">${ic('zap','sm')}<span>با یک لمس، ${KL[k]} در اپلیکیشن رسمی ایتا باز می‌شود. وقتی برگردی، ${k==='view'?'بازدیدت':'عضویتت'} خودکار بررسی می‌شود، سکه اضافه می‌شود و ${KL[k]} بعدی خودش می‌آید. سکه بعد از ۲۴ ساعت قطعی می‌شود و اگر زودتر خارج شوی کسر می‌شود.</span></div>`;
+  <div class="note">${ic('zap','sm')}<span>${T(`One tap opens the ${KL[k]} in the official Eitaa app. When you come back, your ${k==='view'?'view':'membership'} is verified automatically, your coins are added, and the next ${KL[k]} appears. Coins are finalized after 24 hours. If you leave before then, they are deducted.`,`با یک لمس، ${KL[k]} در اپلیکیشن رسمی ایتا باز می‌شود. وقتی برگردی، ${k==='view'?'بازدیدت':'عضویتت'} خودکار بررسی می‌شود، سکه اضافه می‌شود و ${KL[k]} بعدی خودش می‌آید. سکه بعد از ۲۴ ساعت قطعی می‌شود و اگر زودتر خارج شوی کسر می‌شود.`)}</span></div>`;
 },
 order(){
   const k=KINDS[S.om],v=k==='view',min=v?100:50,max=v?20000:5000,step=v?100:50;
-  return `<h2 class="title">ثبت سفارش</h2>
-  <div class="seg three" data-i="${S.om}"><i class="thumb"></i>${KINDS.map((x,i)=>`<button class="${S.om===i?'on':''}" data-act="om" data-i="${i}">${ic(['users','chat','eye'][i],'sm')}${['ممبر کانال','ممبر گروه','بازدید'][i]}</button>`).join('')}</div>
-  <div class="field"><label>${{channel:'لینک یا آیدی کانال',group:'لینک گروه',view:'لینک کانال یا پست'}[k]}<span>${k==='group'?'لینک عمومی یا لینک دعوت':'کانال باید عمومی باشد'}</span></label>
+  return `<h2 class="title">${T('Place order','ثبت سفارش')}</h2>
+  <div class="seg three" data-i="${S.om}"><i class="thumb"></i>${KINDS.map((x,i)=>`<button class="${S.om===i?'on':''}" data-act="om" data-i="${i}">${ic(['users','chat','eye'][i],'sm')}${[T('Channel members','ممبر کانال'),T('Group members','ممبر گروه'),T('Views','بازدید')][i]}</button>`).join('')}</div>
+  <div class="field"><label>${{channel:T('Channel link or username','لینک یا آیدی کانال'),group:T('Group link','لینک گروه'),view:T('Channel or post link','لینک کانال یا پست')}[k]}<span>${k==='group'?T('Public or invite link','لینک عمومی یا لینک دعوت'):T('The channel must be public','کانال باید عمومی باشد')}</span></label>
     <div class="inp js-inp">${ic('link','sm')}<input class="ltr-in" data-in="link" inputmode="url" autocomplete="off" placeholder="${{channel:'eitaa.com/mychannel',group:'eitaa.com/joinchat/abc123',view:'eitaa.com/mychannel/125'}[k]}" value="${S.link}"></div><div class="js-prev">${prevHTML()}</div></div>
-  <div class="field"><label>تعداد ${v?'بازدید':'ممبر'}<span>حداقل ${fa(min)}، حداکثر ${fa(max)}</span></label>
-    <div class="card" style="padding:16px 16px 14px"><div class="qty"><b class="js-qty">${fa(S.qty)}</b><span>${v?'بازدید':'نفر'}</span></div>
-    <input type="range" class="range" data-in="qty" min="${min}" max="${max}" step="${step}" value="${S.qty}" style="--f:${(S.qty-min)/(max-min)*100}%" aria-label="تعداد">
+  <div class="field"><label>${T(`Number of ${v?'views':'members'}<span>Min. ${fa(min)}, max. ${fa(max)}</span>`,`تعداد ${v?'بازدید':'ممبر'}<span>حداقل ${fa(min)}، حداکثر ${fa(max)}</span>`)}</label>
+    <div class="card" style="padding:16px 16px 14px"><div class="qty"><b class="js-qty">${fa(S.qty)}</b><span>${v?T('views','بازدید'):T('members','نفر')}</span></div>
+    <input type="range" class="range" data-in="qty" min="${min}" max="${max}" step="${step}" value="${S.qty}" style="--f:${(S.qty-min)/(max-min)*100}%" aria-label="${T('Quantity','تعداد')}">
     <div class="chips nob" style="justify-content:center">${(v?[500,1000,5000,10000]:[100,500,1000,2000]).map(n=>`<button class="chip ${S.qty===n?'on':''}" data-act="preset" data-v="${n}">${fa(n)}</button>`).join('')}</div></div></div>
-  ${v?`<div class="field"><label>روی چند پست آخر؟<span>بازدید بین پست‌ها پخش می‌شود</span></label><div class="chips nob">${[1,3,5,10].map(n=>`<button class="chip ${S.posts===n?'on':''}" data-act="posts" data-v="${n}">${fa(n)} پست</button>`).join('')}</div></div>`:''}
-  <div class="guar"><div>${ic('users')}فقط کاربر واقعی</div><div>${ic('clock')}شروع زیر ۱ ساعت</div><div>${ic('trend')}گزارش لحظه‌ای</div></div>
-  <div class="card sum"><div class="r"><span>هزینه‌ی هر ${TL[k]}</span><b>${fa(RATE[k])} ${coin('xs')}</b></div>
-    <div class="r"><span>تعداد</span><b class="js-q2">${fa(S.qty*(v?S.posts:1))}</b></div>
-    <div class="r js-afterrow"><span>موجودی بعد از سفارش</span><b class="js-after"></b></div>
-    <div class="r tot"><span>هزینه‌ی کل</span><b><span class="js-cost"></span>${coin()}</b></div></div>
-  <button class="btn btn-p w100 big sec js-submit" data-act="submit">${ic('send','sm')}ثبت سفارش</button>
-  ${v?'':`<div class="note">${ic('shield','sm')}<span>کاربری که قبل از قطعی شدن سکه (۲۴ ساعت) از ${KL[k]} خارج شود، سکه‌اش کسر می‌شود و امتیاز اعتمادش پایین می‌آید؛ این کار ریزش را کم می‌کند.</span></div>`}
-  <div class="sec-h"><h3>سفارش‌های من</h3><a>${fa(S.orders.length)} سفارش</a></div>
+  ${v?`<div class="field"><label>${T('How many recent posts?','روی چند پست آخر؟')}<span>${T('Views are delivered to each post','بازدید بین پست‌ها پخش می‌شود')}</span></label><div class="chips nob">${[1,3,5,10].map(n=>`<button class="chip ${S.posts===n?'on':''}" data-act="posts" data-v="${n}">${T(`${fa(n)} ${n===1?'post':'posts'}`,`${fa(n)} پست`)}</button>`).join('')}</div></div>`:''}
+  <div class="guar"><div>${ic('users')}${T('Real users only','فقط کاربر واقعی')}</div><div>${ic('clock')}${T('Starts within 1 hour','شروع زیر ۱ ساعت')}</div><div>${ic('trend')}${T('Live reporting','گزارش لحظه‌ای')}</div></div>
+  <div class="card sum"><div class="r"><span>${T({channel:'Cost per channel member',group:'Cost per group member',view:'Cost per view'}[k],`هزینه‌ی هر ${TL[k]}`)}</span><b>${fa(RATE[k])} ${coin('xs')}</b></div>
+    <div class="r"><span>${T('Quantity','تعداد')}</span><b class="js-q2">${fa(S.qty*(v?S.posts:1))}</b></div>
+    <div class="r js-afterrow"><span>${T('Balance after order','موجودی بعد از سفارش')}</span><b class="js-after"></b></div>
+    <div class="r tot"><span>${T('Total cost','هزینه‌ی کل')}</span><b><span class="js-cost"></span>${coin()}</b></div></div>
+  <button class="btn btn-p w100 big sec js-submit" data-act="submit">${ic('send','sm')}${T('Place order','ثبت سفارش')}</button>
+  ${v?'':`<div class="note">${ic('shield','sm')}<span>${T(`If a user leaves the ${KL[k]} before their coins are finalized (24 hours), the coins are deducted, and their trust score drops. This keeps member loss low.`,`کاربری که قبل از قطعی شدن سکه (۲۴ ساعت) از ${KL[k]} خارج شود، سکه‌اش کسر می‌شود و امتیاز اعتمادش پایین می‌آید؛ این کار ریزش را کم می‌کند.`)}</span></div>`}
+  <div class="sec-h"><h3>${T('My orders','سفارش‌های من')}</h3><a>${T(`${fa(S.orders.length)} orders`,`${fa(S.orders.length)} سفارش`)}</a></div>
   ${S.orders.map(ordItem).join('')}`;
 },
 shop(){
-  return `<h2 class="title">خرید سکه</h2>
+  return `<h2 class="title">${T('Buy coins','خرید سکه')}</h2>
   <div class="shop-hero"><div class="stack">${coin('xl').replace('class="coin xl"','class="coin xl" style="right:0;top:8px"')}${coin('lg').replace('class="coin lg"','class="coin lg" style="left:0;top:0"')}${coin().replace('class="coin "','class="coin" style="left:8px;bottom:0"')}</div>
-    <div><b>هرچه بسته بزرگ‌تر، هدیه بیشتر</b><small>تا ۴۰٪ سکه‌ی هدیه. پرداخت امن، شارژ فوری.</small></div></div>
+    <div><b>${T('Bigger packs, bigger bonuses','هرچه بسته بزرگ‌تر، هدیه بیشتر')}</b><small>${T('Up to 40% bonus coins. Secure payment, instant delivery.','تا ۴۰٪ سکه‌ی هدیه. پرداخت امن، شارژ فوری.')}</small></div></div>
   <div class="packs">${PACKS.map((p,i)=>{const tot=Math.round(p.c*(1+p.b/100)),n=Math.min(3,1+Math.floor(i/1.5));
     const cs=Array.from({length:p.wide?4:n},(_,k)=>coin(k===0?'lg':'')).join('');
-    return p.wide?`<div class="card pack wide" data-act="pack" data-i="${i}"><span class="badge gold">بسته‌ی حرفه‌ای</span><div class="coins">${cs}</div><div class="grow"><div class="n">${fa(tot)} <small>سکه</small></div><div class="bonus">${ic('gift','xs')} ${fa(p.b)}٪ هدیه، ویژه‌ی کانال‌های بزرگ</div></div><div class="price">${fa(p.p)} <small>تومان</small></div></div>`
-    :`<div class="card pack ${p.hot?'hot':''}" data-act="pack" data-i="${i}">${p.hot?`<span class="badge">${p.hot}</span>`:p.gold?`<span class="badge gold">${p.gold}</span>`:''}<div class="coins">${cs}</div><div class="n">${fa(tot)} <small>سکه</small></div><div class="bonus">${p.b?`${fa(p.b)}٪ هدیه`:'شروع کار'}</div><div class="price">${fa(p.p)} <small>تومان</small></div></div>`}).join('')}</div>
-  <div class="sec-h"><h3>تراکنش‌های اخیر</h3><a data-act="go" data-to="profile">تاریخچه</a></div>
+    return p.wide?`<div class="card pack wide" data-act="pack" data-i="${i}"><span class="badge gold">${T('Pro pack','بسته‌ی حرفه‌ای')}</span><div class="coins">${cs}</div><div class="grow"><div class="n">${fa(tot)} <small>${T('coins','سکه')}</small></div><div class="bonus">${ic('gift','xs')} ${fa(p.b)}${T('% bonus for large channels','٪ هدیه، ویژه‌ی کانال‌های بزرگ')}</div></div><div class="price">${mon(p.p)}</div></div>`
+    :`<div class="card pack ${p.hot?'hot':''}" data-act="pack" data-i="${i}">${p.hot?`<span class="badge">${p.hot}</span>`:p.gold?`<span class="badge gold">${p.gold}</span>`:''}<div class="coins">${cs}</div><div class="n">${fa(tot)} <small>${T('coins','سکه')}</small></div><div class="bonus">${p.b?`${fa(p.b)}${T('% bonus','٪ هدیه')}`:T('Starter pack','شروع کار')}</div><div class="price">${mon(p.p)}</div></div>`}).join('')}</div>
+  <div class="sec-h"><h3>${T('Recent transactions','تراکنش‌های اخیر')}</h3><a data-act="go" data-to="profile">${T('History','تاریخچه')}</a></div>
   <div class="card">${S.hist.filter(h=>h.k==='buy'||h.k==='order').slice(0,4).map(txRow).join('')}</div>
-  <div class="note">${ic('shield','sm')}<span>در نسخه‌ی اندروید، پرداخت از طریق پرداخت درون‌برنامه‌ای بازار و مایکت انجام می‌شود و در نسخه‌ی وب از درگاه بانکی.</span></div>`;
+  <div class="note">${ic('shield','sm')}<span>${T('In the Android app, payments go through Cafe Bazaar and Myket in-app billing. On the web, they go through a bank payment gateway.','در نسخه‌ی اندروید، پرداخت از طریق پرداخت درون‌برنامه‌ای بازار و مایکت انجام می‌شود و در نسخه‌ی وب از درگاه بانکی.')}</span></div>`;
 },
 profile(){
-  return `<div class="card prof"><div class="avatar">ن</div><div class="grow"><b style="font-size:17px">کاربر نمونه</b><div class="sub">شناسه‌ی کاربری: <span class="ltr">${faD('48213')}</span></div><span class="lvl">${ic('star','xs')}سطح نقره‌ای</span></div></div>
-  <div class="card sec"><div class="row-h"><h3>امتیاز اعتماد</h3><b style="color:var(--ok)">۹۲ از ۱۰۰</b></div><div class="bar"><i style="width:92%;background:linear-gradient(90deg,#14b8a6,#22c55e)"></i></div>
-    <small class="sub" style="display:block;margin-top:8px;line-height:1.8">با حفظ عضویت‌ها امتیازت بالا می‌رود؛ در سطح طلایی هر کار ۲۵٪ سکه‌ی بیشتر دارد.</small>
-    <div class="stats"><div class="stat"><b>${fa(S.earned)}</b><small>سکه‌ی جمع‌شده</small></div><div class="stat"><b>${fa(S.spent)}</b><small>سکه‌ی خرج‌شده</small></div><div class="stat"><b>${fa(S.invites)}</b><small>دوست دعوت‌شده</small></div></div></div>
-  <div class="card sec ref"><div class="row-h"><div><h3>دوستانت را دعوت کن</h3><small>برای هر دعوت ${fa(100)} سکه + ۱۰٪ از سکه‌گیری او</small></div>${ic('gift','lg')}</div>
-    <div class="ref-code"><b>PYV-48213</b><div style="display:flex;gap:6px"><button class="btn btn-s mini" data-act="copy">${ic('copy','sm')}کپی</button><button class="btn btn-p mini" data-act="share">${ic('share','sm')}ارسال</button></div></div></div>
-  <div class="card sec"><div class="row-h"><div><h3>انتقال سکه</h3><small>سکه را به حساب دوست یا همکارت بفرست</small></div><button class="btn btn-s" data-act="transfer">${ic('send','sm')}انتقال</button></div></div>
-  <div class="sec-h"><h3>گردش سکه</h3><a>${fa(S.hist.length)} تراکنش</a></div>
+  return `<div class="card prof"><div class="avatar">${T('D','ن')}</div><div class="grow"><b style="font-size:17px">${T('Demo User','کاربر نمونه')}</b><div class="sub">${T('User ID: ','شناسه‌ی کاربری: ')}<span class="ltr">${faD('48213')}</span></div><span class="lvl">${ic('star','xs')}${T('Silver level','سطح نقره‌ای')}</span></div></div>
+  <div class="card sec"><div class="row-h"><h3>${T('Trust score','امتیاز اعتماد')}</h3><b style="color:var(--ok)">${T('92 out of 100','۹۲ از ۱۰۰')}</b></div><div class="bar"><i style="width:92%;background:linear-gradient(90deg,#14b8a6,#22c55e)"></i></div>
+    <small class="sub" style="display:block;margin-top:8px;line-height:1.8">${T('Your score rises as you keep your memberships. At Gold level, every task earns 25% more coins.','با حفظ عضویت‌ها امتیازت بالا می‌رود؛ در سطح طلایی هر کار ۲۵٪ سکه‌ی بیشتر دارد.')}</small>
+    <div class="stats"><div class="stat"><b>${fa(S.earned)}</b><small>${T('Coins earned','سکه‌ی جمع‌شده')}</small></div><div class="stat"><b>${fa(S.spent)}</b><small>${T('Coins spent','سکه‌ی خرج‌شده')}</small></div><div class="stat"><b>${fa(S.invites)}</b><small>${T('Friends invited','دوست دعوت‌شده')}</small></div></div></div>
+  <div class="card sec ref"><div class="row-h"><div><h3>${T('Invite your friends','دوستانت را دعوت کن')}</h3><small>${T(`${fa(100)} coins per friend, plus 10% of what they earn`,`برای هر دعوت ${fa(100)} سکه + ۱۰٪ از سکه‌گیری او`)}</small></div>${ic('gift','lg')}</div>
+    <div class="ref-code"><b>PYV-48213</b><div style="display:flex;gap:6px"><button class="btn btn-s mini" data-act="copy">${ic('copy','sm')}${T('Copy','کپی')}</button><button class="btn btn-p mini" data-act="share">${ic('share','sm')}${T('Share','ارسال')}</button></div></div></div>
+  <div class="card sec"><div class="row-h"><div><h3>${T('Transfer coins','انتقال سکه')}</h3><small>${T('Send coins to a friend or colleague','سکه را به حساب دوست یا همکارت بفرست')}</small></div><button class="btn btn-s" data-act="transfer">${ic('send','sm')}${T('Transfer','انتقال')}</button></div></div>
+  <div class="sec-h"><h3>${T('Coin history','گردش سکه')}</h3><a>${fa(S.hist.length)}${T(' transactions',' تراکنش')}</a></div>
   <div class="card">${S.hist.slice(0,6).map(txRow).join('')}</div>
   <div class="card sec list">
-    <div class="li" data-act="theme">${ic('moon')}<span>حالت تیره</span><i class="switch ${S.theme==='dark'?'on':''}"></i></div>
-    <div class="li" data-act="notif">${ic('bell')}<span>اعلان کارهای جدید</span><i class="switch ${S.notif?'on':''}"></i></div>
-    <div class="li" data-act="support">${ic('headset')}<span>پشتیبانی</span>${ic('chev','chev')}</div>
-    <div class="li" data-act="rules">${ic('file')}<span>قوانین و حریم خصوصی</span>${ic('chev','chev')}</div>
-    <a class="li" href="admin.html">${ic('grid')}<span>پنل مدیریت (نمایشی)</span>${ic('chev','chev')}</a>
-    <div class="li" data-act="logout" style="color:var(--bad)">${ic('logout')}<span>خروج از حساب</span></div></div>
-  <p class="sub" style="text-align:center;margin-top:16px">پیوند، نسخه‌ی ۱٫۰ (نمایشی)</p>`;
+    <div class="li" data-act="theme">${ic('moon')}<span>${T('Dark mode','حالت تیره')}</span><i class="switch ${S.theme==='dark'?'on':''}"></i></div>
+    <div class="li" data-act="lang">${ic('chat')}<span lang="${T('fa','en')}">${T('فارسی','English')}</span>${ic('chev','chev')}</div>
+    <div class="li" data-act="notif">${ic('bell')}<span>${T('New task alerts','اعلان کارهای جدید')}</span><i class="switch ${S.notif?'on':''}"></i></div>
+    <div class="li" data-act="support">${ic('headset')}<span>${T('Support','پشتیبانی')}</span>${ic('chev','chev')}</div>
+    <div class="li" data-act="rules">${ic('file')}<span>${T('Rules and privacy','قوانین و حریم خصوصی')}</span>${ic('chev','chev')}</div>
+    <a class="li" href="admin.html">${ic('grid')}<span>${T('Admin panel (demo)','پنل مدیریت (نمایشی)')}</span>${ic('chev','chev')}</a>
+    <div class="li" data-act="logout" style="color:var(--bad)">${ic('logout')}<span>${T('Log out','خروج از حساب')}</span></div></div>
+  <p class="sub" style="text-align:center;margin-top:16px">${T('Peyvand, version 1.0 (demo)','پیوند، نسخه‌ی ۱٫۰ (نمایشی)')}</p>`;
 }};
 function focusCard(t,n,k){const j=k!=='view';return `<div class="card focus in" data-fid="${t.id}">
-  <div class="f-meta"><span class="sub">${fa(n)} ${KL[k]} در صف</span><span class="reward big">${plus(t.reward)}${coin('xs')}</span></div>
-  ${av(t.name,t.id,'xl')}<b class="f-name">${t.name}</b><small class="sub">${j?(k==='group'?'گروه<i class="sep"></i>':'کانال<i class="sep"></i>')+fa(t.members)+' عضو':'پست تازه<i class="sep"></i>'+t.ago}</small>
+  <div class="f-meta"><span class="sub">${T(`${fa(n)} ${KL[k]}${n===1?'':'s'} in the queue`,`${fa(n)} ${KL[k]} در صف`)}</span><span class="reward big">${plus(t.reward)}${coin('xs')}</span></div>
+  ${av(t.name,t.id,'xl')}<b class="f-name">${t.name}</b><small class="sub">${j?(k==='group'?T('Group','گروه')+'<i class="sep"></i>':T('Channel','کانال')+'<i class="sep"></i>')+fa(t.members)+T(' members',' عضو'):T('New post','پست تازه')+'<i class="sep"></i>'+t.ago}</small>
   ${j?'':`<div class="post">${t.text}</div>`}
-  <div class="f-state"><button class="btn btn-p big w100" data-act="fjoin" data-id="${t.id}">${ic(j?'link':'eye','sm')}${j?`عضو ${KL[k]} شو و سکه بگیر`:'ببین و سکه بگیر'}</button></div>
-  <div class="f-row"><button class="btn btn-ghost" data-act="fnext">${ic('chev','sm')}بعدی</button>${j?`<button class="btn btn-ghost" data-act="report" data-id="${t.id}">${ic('flag','sm')}گزارش</button>`:''}</div></div>`}
+  <div class="f-state"><button class="btn btn-p big w100" data-act="fjoin" data-id="${t.id}">${ic(j?'link':'eye','sm')}${j?T(`Join this ${KL[k]} and earn coins`,`عضو ${KL[k]} شو و سکه بگیر`):T('View and earn coins','ببین و سکه بگیر')}</button></div>
+  <div class="f-row"><button class="btn btn-ghost" data-act="fnext">${ic('chev','sm chev')}${T('Next','بعدی')}</button>${j?`<button class="btn btn-ghost" data-act="report" data-id="${t.id}">${ic('flag','sm')}${T('Report','گزارش')}</button>`:''}</div></div>`}
 function advance(){const c=$('.focus');if(!c){rerender();return}c.classList.remove('in');c.classList.add('out');setTimeout(()=>{if(cur==='earn')rerender()},380)}
 
 /* ---------- order helpers ---------- */
 function parseLink(v){v=v.trim();const m=v.match(/^(?:https?:\/\/)?(?:www\.)?eitaa\.com\/(joinchat\/)?([A-Za-z0-9][A-Za-z0-9_-]{3,40})(?:\/(\d+))?\/?$/)||v.match(/^@()([A-Za-z][A-Za-z0-9_]{3,31})$/);
   if(!m)return null;return {h:m[2],invite:!!m[1],post:m[3]||null}}
 function prevHTML(){if(!S.link)return '';const k=KINDS[S.om],p=parseLink(S.link);
-  if(!p)return `<small class="sub" style="display:block;margin-top:8px;color:var(--bad)">لینک را به شکل ${k==='group'?'eitaa.com/joinchat/کد':'eitaa.com/نام‌کانال'} وارد کنید</small>`;
-  const what=p.invite?'گروه با لینک دعوت':k==='group'?'گروه عمومی':p.post?'پست شماره‌ی '+fa(p.post):k==='view'?'پست‌های آخر کانال':'کانال عمومی';
-  return `<div class="prev">${av(p.h,5)}<div class="grow"><b class="ltr">${p.invite?'joinchat/'+p.h:'@'+p.h}</b><small>${what}<i class="sep"></i>${fa(1000+p.h.length*137)} عضو فعلی</small></div>${ic('check','sm')}</div>`}
+  if(!p)return `<small class="sub" style="display:block;margin-top:8px;color:var(--bad)">${T(`Enter the link as ${k==='group'?'eitaa.com/joinchat/code':'eitaa.com/channelname'}`,`لینک را به شکل ${k==='group'?'eitaa.com/joinchat/کد':'eitaa.com/نام‌کانال'} وارد کنید`)}</small>`;
+  const what=p.invite?T('Group with an invite link','گروه با لینک دعوت'):k==='group'?T('Public group','گروه عمومی'):p.post?T('Post no. ','پست شماره‌ی ')+fa(p.post):k==='view'?T('Latest channel posts','پست‌های آخر کانال'):T('Public channel','کانال عمومی');
+  return `<div class="prev">${av(p.h,5)}<div class="grow"><b class="ltr">${p.invite?'joinchat/'+p.h:'@'+p.h}</b><small>${what}<i class="sep"></i>${fa(1000+p.h.length*137)}${T(' current members',' عضو فعلی')}</small></div>${ic('check','sm')}</div>`}
 function costOf(){const k=KINDS[S.om];return S.qty*RATE[k]*(k==='view'?S.posts:1)}
 function updateCost(){const c=costOf(),after=S.coins-c,low=after<0;const e=$('.js-cost');if(!e)return;e.textContent=fa(c);
-  const a=$('.js-after');a.textContent=low?'کافی نیست':fa(after);$('.js-afterrow').classList.toggle('warn',low);
+  const a=$('.js-after');a.textContent=low?T('Not enough coins','کافی نیست'):fa(after);$('.js-afterrow').classList.toggle('warn',low);
   const q2=$('.js-q2');if(q2)q2.textContent=fa(S.qty*(KINDS[S.om]==='view'?S.posts:1));
-  const b=$('.js-submit');b.innerHTML=low?ic('bag','sm')+'خرید سکه و ثبت سفارش':ic('send','sm')+'ثبت سفارش'}
+  const b=$('.js-submit');b.innerHTML=low?ic('bag','sm')+T('Buy coins to place this order','خرید سکه و ثبت سفارش'):ic('send','sm')+T('Place order','ثبت سفارش')}
 
 /* ---------- navigation ---------- */
 let cur='home';
@@ -657,93 +703,94 @@ function afterTask(){if(!$('.js-tasks .task')){rerender()}}
 const A={
   go:el=>go(el.dataset.to),
   close:closeSheet,
-  claim(el){const v=DAILY[S.streak];el.disabled=true;fly(el,6,()=>{setCoins(v)});S.streak++;S.claimed=true;addHist('جایزه‌ی روزانه‌ی روز '+fa(S.streak),v,'gift');toast(`${fa(v)} سکه‌ی جایزه‌ی امروز اضافه شد`,'gift');setTimeout(rerender,1100)},
-  mclaim(el){const m=MISSIONS[+el.dataset.i];S.mclaimed[el.dataset.i]=true;fly(el,5,()=>setCoins(m.r));addHist('مأموریت: '+m.t,m.r,'gift');toast('پاداش مأموریت دریافت شد','gift');setTimeout(rerender,1000)},
+  lang(){switchLang();location.reload()},
+  claim(el){const v=DAILY[S.streak];el.disabled=true;fly(el,6,()=>{setCoins(v)});S.streak++;S.claimed=true;addHist(T('Daily reward, day ','جایزه‌ی روزانه‌ی روز ')+fa(S.streak),v,'gift');toast(`${fa(v)}${T(' reward coins added',' سکه‌ی جایزه‌ی امروز اضافه شد')}`,'gift');setTimeout(rerender,1100)},
+  mclaim(el){const m=MISSIONS[+el.dataset.i];S.mclaimed[el.dataset.i]=true;fly(el,5,()=>setCoins(m.r));addHist(T('Mission: ','مأموریت: ')+m.t,m.r,'gift');toast(T('Mission reward claimed','پاداش مأموریت دریافت شد'),'gift');setTimeout(rerender,1000)},
   em:el=>{S.em=+el.dataset.i;rerender()},
   om:el=>{S.om=+el.dataset.i;S.qty=S.om===2?1000:500;S.link='';S.posts=1;rerender()},
   cat:el=>{S.cat=el.dataset.c;rerender()},
   fjoin(el){const k=KINDS[S.em],j=k!=='view',id=+el.dataset.id,t=P[k].find(x=>x.id===id),st=el.closest('.f-state');
     document.querySelectorAll('.f-row .btn').forEach(b=>b.disabled=true);
     const set=h=>st.innerHTML=h,wait=txt=>`<button class="btn btn-s big w100" disabled><span class="spin"></span>${txt}</button>`;
-    set(wait('در حال باز کردن ایتا…'));
-    const finish=()=>{set(`<div class="ok-line">${ic('check','sm')}${j?'عضویت':'بازدید'} تأیید شد؛ ${plus(t.reward)} سکه</div>`);
-      fly(st,j?4:2,()=>{setCoins(t.reward);S.pending+=t.reward});S.earned+=t.reward;done1();addHist(j?`عضویت در ${KL[k]} «${t.name}»`:`بازدید پست «${t.name}»`,t.reward,'earn');
+    set(wait(T('Opening Eitaa…','در حال باز کردن ایتا…')));
+    const finish=()=>{set(`<div class="ok-line">${ic('check','sm')}${T(`${j?'Membership':'View'} verified: ${plus(t.reward)} ${t.reward===1?'coin':'coins'}`,`${j?'عضویت':'بازدید'} تأیید شد؛ ${plus(t.reward)} سکه`)}</div>`);
+      fly(st,j?4:2,()=>{setCoins(t.reward);S.pending+=t.reward});S.earned+=t.reward;done1();addHist(j?T(`Joined “${t.name}”`,`عضویت در ${KL[k]} «${t.name}»`):T(`Viewed a post in “${t.name}”`,`بازدید پست «${t.name}»`),t.reward,'earn');
       P[k]=P[k].filter(x=>x.id!==id);setTimeout(advance,1000)};
-    setTimeout(()=>{if(j){set(wait(`در ایتا عضو ${KL[k]} شو و برگرد…`));setTimeout(()=>{set(wait('در حال بررسی خودکار عضویت…'));setTimeout(finish,900)},1300)}
-      else{set(`<div class="vwait"><div class="bar"><i></i></div><small><span class="spin"></span>در حال ثبت بازدید…</small></div>`);const bar=st.querySelector('.bar i');bar.style.transition=`width ${t.secs}s linear`;requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.width='100%'));setTimeout(finish,t.secs*1000+100)}},900)},
+    setTimeout(()=>{if(j){set(wait(T(`Join the ${KL[k]} in Eitaa, then come back…`,`در ایتا عضو ${KL[k]} شو و برگرد…`)));setTimeout(()=>{set(wait(T('Verifying your membership…','در حال بررسی خودکار عضویت…')));setTimeout(finish,900)},1300)}
+      else{set(`<div class="vwait"><div class="bar"><i></i></div><small><span class="spin"></span>${T('Recording your view…','در حال ثبت بازدید…')}</small></div>`);const bar=st.querySelector('.bar i');bar.style.transition=`width ${t.secs}s linear`;requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.width='100%'));setTimeout(finish,t.secs*1000+100)}},900)},
   fnext(){const k=KINDS[S.em];P[k].push(P[k].shift());advance()},
-  report(el){const k=KINDS[S.em],t=P[k].find(x=>x.id===+el.dataset.id);openSheet(`<div class="big-ic" style="background:var(--bad-soft);color:var(--bad)">${ic('flag','lg')}</div><h4>گزارش ${KL[k]} «${t.name}»</h4><p class="c">مشکل این ${KL[k]} چیست؟ گزارش شما بدون نام بررسی می‌شود.</p>
-    ${['محتوای نامناسب یا غیرقانونی','جعلی یا کلاهبرداری','لینک خراب است یا خصوصی است','دلیل دیگر'].map((r,i)=>`<div class="opt ${i===0?'on':''}" data-act="pick"><i class="rd"></i><div class="grow"><b>${r}</b></div></div>`).join('')}
-    <div class="acts"><button class="btn btn-ghost" data-act="close">انصراف</button><button class="btn btn-dark" data-act="sendreport" data-id="${t.id}">ارسال گزارش</button></div>`)},
+  report(el){const k=KINDS[S.em],t=P[k].find(x=>x.id===+el.dataset.id);openSheet(`<div class="big-ic" style="background:var(--bad-soft);color:var(--bad)">${ic('flag','lg')}</div><h4>${T(`Report “${t.name}”`,`گزارش ${KL[k]} «${t.name}»`)}</h4><p class="c">${T(`What’s wrong with this ${KL[k]}? Your report is reviewed anonymously.`,`مشکل این ${KL[k]} چیست؟ گزارش شما بدون نام بررسی می‌شود.`)}</p>
+    ${[T('Inappropriate or illegal content','محتوای نامناسب یا غیرقانونی'),T('Fake or a scam','جعلی یا کلاهبرداری'),T('The link is broken or private','لینک خراب است یا خصوصی است'),T('Other','دلیل دیگر')].map((r,i)=>`<div class="opt ${i===0?'on':''}" data-act="pick"><i class="rd"></i><div class="grow"><b>${r}</b></div></div>`).join('')}
+    <div class="acts"><button class="btn btn-ghost" data-act="close">${T('Cancel','انصراف')}</button><button class="btn btn-dark" data-act="sendreport" data-id="${t.id}">${T('Send report','ارسال گزارش')}</button></div>`)},
   pick(el){el.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o===el));if(el.dataset.pay!==undefined){S.pay=+el.dataset.pay}},
-  sendreport(el){closeSheet();const k=KINDS[S.em],id=+el.dataset.id;P[k]=P[k].filter(x=>x.id!==id);advance();toast('گزارش ثبت شد؛ ممنون از همراهی‌ات','flag')},
-  refill(){const k=KINDS[S.em];P[k]={channel:[{id:21,name:'عکاسی با موبایل',members:11200,reward:5},{id:22,name:'خبر فوری',members:61800,reward:5},{id:23,name:'گل و گیاه آپارتمانی',members:8700,reward:5},{id:24,name:'پوشاک زمستانه',members:19300,reward:5}],
-    group:[{id:61,name:'گفت‌وگوی دانشجویی',members:2700,reward:4},{id:62,name:'باشگاه دوچرخه‌سواری',members:1500,reward:4},{id:63,name:'آشپزی خانگی',members:6200,reward:4}],
-    view:[{id:121,name:'خبر فوری',ago:'۳ دقیقه پیش',text:'پیش‌بینی هوای آخر هفته: بارش برف در استان‌های شمال غربی و کاهش دما در تهران.',reward:1,secs:5},{id:122,name:'عکاسی با موبایل',ago:'۱۵ دقیقه پیش',text:'سه تنظیم ساده‌ی دوربین گوشی که عکس‌های شب را چند برابر بهتر می‌کند.',reward:1,secs:5}]}[k];rerender();toast('کارهای تازه بارگذاری شد','refresh')},
+  sendreport(el){closeSheet();const k=KINDS[S.em],id=+el.dataset.id;P[k]=P[k].filter(x=>x.id!==id);advance();toast(T('Report sent. Thank you for your help.','گزارش ثبت شد؛ ممنون از همراهی‌ات'),'flag')},
+  refill(){const k=KINDS[S.em];P[k]={channel:[{id:21,name:T('Phone Photography','عکاسی با موبایل'),members:11200,reward:5},{id:22,name:T('Breaking News','خبر فوری'),members:61800,reward:5},{id:23,name:T('Houseplants','گل و گیاه آپارتمانی'),members:8700,reward:5},{id:24,name:T('Winter Clothing','پوشاک زمستانه'),members:19300,reward:5}],
+    group:[{id:61,name:T('Student Chat','گفت‌وگوی دانشجویی'),members:2700,reward:4},{id:62,name:T('Cycling Club','باشگاه دوچرخه‌سواری'),members:1500,reward:4},{id:63,name:T('Home Cooking','آشپزی خانگی'),members:6200,reward:4}],
+    view:[{id:121,name:T('Breaking News','خبر فوری'),ago:T('3 minutes ago','۳ دقیقه پیش'),text:T('Weekend forecast: snow in the northwestern provinces and lower temperatures in Tehran.','پیش‌بینی هوای آخر هفته: بارش برف در استان‌های شمال غربی و کاهش دما در تهران.'),reward:1,secs:5},{id:122,name:T('Phone Photography','عکاسی با موبایل'),ago:T('15 minutes ago','۱۵ دقیقه پیش'),text:T('Three simple phone camera settings that make your night photos much better.','سه تنظیم ساده‌ی دوربین گوشی که عکس‌های شب را چند برابر بهتر می‌کند.'),reward:1,secs:5}]}[k];rerender();toast(T('New tasks loaded','کارهای تازه بارگذاری شد'),'refresh')},
   preset(el){S.qty=+el.dataset.v;rerender()},
   posts(el){S.posts=+el.dataset.v;rerender()},
   submit(el){const k=KINDS[S.om],v=k==='view',p=parseLink(S.link),inp=$('.js-inp');
-    if(!p){inp.classList.remove('shake');inp.offsetWidth;inp.classList.add('shake');toast(S.link?'لینک وارد شده معتبر نیست':`اول لینک ${k==='group'?'گروه':'کانال'} را وارد کن`,'link');return}
-    const c=costOf();if(c>S.coins){openSheet(`<div class="big-ic" style="background:var(--gold-soft);color:var(--gold-ink)">${coin('xl')}</div><h4>سکه کافی نیست</h4><p class="c">برای این سفارش ${fa(c)} سکه لازم داری و ${fa(c-S.coins)} سکه کم داری. با بسته‌های فروشگاه تا ۴۰٪ هدیه می‌گیری.</p><div class="acts"><button class="btn btn-ghost" data-act="close">بعداً</button><button class="btn btn-p" data-act="toshop">${ic('bag','sm')}رفتن به فروشگاه</button></div>`);return}
-    el.disabled=true;el.innerHTML='<span class="spin"></span>در حال ثبت سفارش…';
-    const nm=p.invite?'گروه شما':'@'+p.h;
+    if(!p){inp.classList.remove('shake');inp.offsetWidth;inp.classList.add('shake');toast(S.link?T('This link is not valid','لینک وارد شده معتبر نیست'):T(`Enter the ${k==='group'?'group':'channel'} link first`,`اول لینک ${k==='group'?'گروه':'کانال'} را وارد کن`),'link');return}
+    const c=costOf();if(c>S.coins){openSheet(`<div class="big-ic" style="background:var(--gold-soft);color:var(--gold-ink)">${coin('xl')}</div><h4>${T('Not enough coins','سکه کافی نیست')}</h4><p class="c">${T(`This order costs ${fa(c)} coins, and you need ${fa(c-S.coins)} more. Coin packs include up to 40% in bonus coins.`,`برای این سفارش ${fa(c)} سکه لازم داری و ${fa(c-S.coins)} سکه کم داری. با بسته‌های فروشگاه تا ۴۰٪ هدیه می‌گیری.`)}</p><div class="acts"><button class="btn btn-ghost" data-act="close">${T('Later','بعداً')}</button><button class="btn btn-p" data-act="toshop">${ic('bag','sm')}${T('Go to shop','رفتن به فروشگاه')}</button></div>`);return}
+    el.disabled=true;el.innerHTML='<span class="spin"></span>'+T('Placing your order…','در حال ثبت سفارش…');
+    const nm=p.invite?T('Your group','گروه شما'):'@'+p.h;
     setTimeout(()=>{const o={id:2392+S.orders.length,name:nm,type:k,qty:S.qty*(v?S.posts:1),done:0,st:'q'};S.orders.unshift(o);setCoins(-c);S.spent+=c;
-      addHist(`سفارش ${fa(o.qty)} ${TL[k]}`,-c,'order');
-      openSheet(`<div class="big-ic" style="background:var(--ok-soft);color:var(--ok)">${ic('check','lg')}</div><h4>سفارش ثبت شد</h4><p class="c">${fa(o.qty)} ${TL[k]} برای <span class="ltr">${nm}</span> در صف قرار گرفت و حداکثر تا یک ساعت دیگر شروع می‌شود. پیشرفت را از «سفارش‌های من» دنبال کن.</p>
-        <div class="card" style="box-shadow:none"><div class="sum" style="margin:0"><div class="r"><span>کد سفارش</span><b>${faD(o.id)}</b></div><div class="r"><span>سکه‌ی کسر شده</span><b>${fa(c)} ${coin('xs')}</b></div><div class="r"><span>شروع</span><b>حداکثر ۱ ساعت</b></div></div></div>
-        <div class="acts"><button class="btn btn-p" data-act="close">عالی، متوجه شدم</button></div>`);
+      addHist(T(`Order: ${fa(o.qty)} ${TL[k]}`,`سفارش ${fa(o.qty)} ${TL[k]}`),-c,'order');
+      openSheet(`<div class="big-ic" style="background:var(--ok-soft);color:var(--ok)">${ic('check','lg')}</div><h4>${T('Order placed','سفارش ثبت شد')}</h4><p class="c">${T(`Your order of ${fa(o.qty)} ${TL[k]} for <span class="ltr">${nm}</span> is in the queue and will start within an hour. Track its progress under “My orders.”`,`${fa(o.qty)} ${TL[k]} برای <span class="ltr">${nm}</span> در صف قرار گرفت و حداکثر تا یک ساعت دیگر شروع می‌شود. پیشرفت را از «سفارش‌های من» دنبال کن.`)}</p>
+        <div class="card" style="box-shadow:none"><div class="sum" style="margin:0"><div class="r"><span>${T('Order number','کد سفارش')}</span><b>${faD(o.id)}</b></div><div class="r"><span>${T('Coins deducted','سکه‌ی کسر شده')}</span><b>${fa(c)} ${coin('xs')}</b></div><div class="r"><span>${T('Starts','شروع')}</span><b>${T('Within 1 hour','حداکثر ۱ ساعت')}</b></div></div></div>
+        <div class="acts"><button class="btn btn-p" data-act="close">${T('Got it','عالی، متوجه شدم')}</button></div>`);
       S.link='';rerender();setTimeout(()=>{o.st='run';o.done=Math.round(o.qty*.04);syncOrder(o)},4000)},1100)},
   toshop(){closeSheet();go('shop')},
   pack(el){const p=PACKS[+el.dataset.i];S.pay=0;S.disc=0;payView(p)},
-  applycode(el){const v=($('.js-code')||{}).value||'';const p=PACKS[+el.dataset.i];if(v.trim().toUpperCase()==='PEYVAND10'){S.disc=10;payView(p);toast('کد تخفیف ۱۰٪ اعمال شد','tag')}else{toast('این کد تخفیف معتبر نیست','x')}},
-  pay(el){const p=PACKS[+el.dataset.i],tot=Math.round(p.c*(1+p.b/100));el.disabled=true;el.innerHTML='<span class="spin"></span>در حال اتصال به '+(S.pay===0?'پرداخت درون‌برنامه‌ای':'درگاه بانکی')+'…';
-    setTimeout(()=>{openSheet(`<div class="big-ic" style="background:var(--ok-soft);color:var(--ok)">${ic('check','lg')}</div><h4>پرداخت موفق</h4><p class="c">${fa(tot)} سکه به حسابت اضافه شد. کد پیگیری: <span class="ltr">${faD('7381'+Math.floor(Math.random()*90000+10000))}</span></p><div class="acts"><button class="btn btn-p" data-act="toorder">${ic('send','sm')}برو برای ثبت سفارش</button></div>`);
-      fly($('.sheet .big-ic'),8,()=>setCoins(tot));addHist(`خرید بسته‌ی ${fa(p.c)} سکه`,tot,'buy');},1500)},
+  applycode(el){const v=($('.js-code')||{}).value||'';const p=PACKS[+el.dataset.i];if(v.trim().toUpperCase()==='PEYVAND10'){S.disc=10;payView(p);toast(T('10% discount applied','کد تخفیف ۱۰٪ اعمال شد'),'tag')}else{toast(T('This discount code is not valid','این کد تخفیف معتبر نیست'),'x')}},
+  pay(el){const p=PACKS[+el.dataset.i],tot=Math.round(p.c*(1+p.b/100));el.disabled=true;el.innerHTML='<span class="spin"></span>'+T(`Connecting to ${S.pay===0?'in-app billing':'the payment gateway'}…`,`در حال اتصال به ${S.pay===0?'پرداخت درون‌برنامه‌ای':'درگاه بانکی'}…`);
+    setTimeout(()=>{openSheet(`<div class="big-ic" style="background:var(--ok-soft);color:var(--ok)">${ic('check','lg')}</div><h4>${T('Payment successful','پرداخت موفق')}</h4><p class="c">${fa(tot)}${T(' coins have been added to your account. Tracking number: ',' سکه به حسابت اضافه شد. کد پیگیری: ')}<span class="ltr">${faD('7381'+Math.floor(Math.random()*90000+10000))}</span></p><div class="acts"><button class="btn btn-p" data-act="toorder">${ic('send','sm')}${T('Place an order','برو برای ثبت سفارش')}</button></div>`);
+      fly($('.sheet .big-ic'),8,()=>setCoins(tot));addHist(T(`Bought the ${fa(p.c)}-coin pack`,`خرید بسته‌ی ${fa(p.c)} سکه`),tot,'buy');},1500)},
   toorder(){closeSheet();go('order')},
-  copy(){try{navigator.clipboard.writeText('PYV-48213')}catch(e){}toast('کد دعوت کپی شد','copy')},
-  share(){const txt='با کد PYV-48213 در پیوند ثبت‌نام کن و ۵۰ سکه‌ی هدیه بگیر!';if(navigator.share){navigator.share({text:txt}).catch(()=>{})}else{try{navigator.clipboard.writeText(txt)}catch(e){}toast('متن دعوت کپی شد','share')}},
-  invite(){openSheet(`<div class="big-ic" style="background:rgba(236,72,153,.12);color:#ec4899">${ic('userplus','lg')}</div><h4>دعوت دوستان</h4><p class="c">برای هر دوستی که با کد تو ثبت‌نام کند ${fa(100)} سکه می‌گیری، به‌علاوه‌ی ۱۰٪ از هر سکه‌ای که جمع می‌کند. دوستت هم ۵۰ سکه‌ی هدیه می‌گیرد.</p>
-    <div class="ref-code" style="margin-top:0"><b>PYV-48213</b><button class="btn btn-s mini" data-act="copy">${ic('copy','sm')}کپی</button></div>
-    <div class="stats"><div class="stat"><b>${fa(S.invites)}</b><small>دعوت موفق</small></div><div class="stat"><b>${fa(400)}</b><small>سکه‌ی پاداش</small></div><div class="stat"><b>${fa(186)}</b><small>سهم ۱۰٪</small></div></div>
-    <div class="acts"><button class="btn btn-p" data-act="share">${ic('share','sm')}ارسال لینک دعوت</button></div>`)},
-  transfer(){openSheet(`<div class="big-ic" style="background:rgba(14,165,233,.12);color:#0ea5e9">${ic('send','lg')}</div><h4>انتقال سکه</h4><p class="c">موجودی فعلی: ${fa(S.coins)} سکه. انتقال فوری و بدون کارمزد است.</p>
-    <div class="field" style="margin-top:0"><label>شناسه‌ی کاربری گیرنده</label><div class="inp">${ic('users','sm')}<input class="ltr-in js-tid" inputmode="numeric" placeholder="51204"></div></div>
-    <div class="field"><label>تعداد سکه</label><div class="inp">${coin('xs')}<input class="ltr-in js-tam" inputmode="numeric" placeholder="200"></div></div>
-    <div class="acts"><button class="btn btn-ghost" data-act="close">انصراف</button><button class="btn btn-p" data-act="dotransfer">${ic('send','sm')}انتقال</button></div>`)},
+  copy(){try{navigator.clipboard.writeText('PYV-48213')}catch(e){}toast(T('Invite code copied','کد دعوت کپی شد'),'copy')},
+  share(){const txt=T('Sign up for Peyvand with code PYV-48213 and get 50 bonus coins!','با کد PYV-48213 در پیوند ثبت‌نام کن و ۵۰ سکه‌ی هدیه بگیر!');if(navigator.share){navigator.share({text:txt}).catch(()=>{})}else{try{navigator.clipboard.writeText(txt)}catch(e){}toast(T('Invitation copied','متن دعوت کپی شد'),'share')}},
+  invite(){openSheet(`<div class="big-ic" style="background:rgba(236,72,153,.12);color:#ec4899">${ic('userplus','lg')}</div><h4>${T('Invite friends','دعوت دوستان')}</h4><p class="c">${T(`You get ${fa(100)} coins for every friend who signs up with your code, plus 10% of the coins they earn. Your friend gets 50 bonus coins, too.`,`برای هر دوستی که با کد تو ثبت‌نام کند ${fa(100)} سکه می‌گیری، به‌علاوه‌ی ۱۰٪ از هر سکه‌ای که جمع می‌کند. دوستت هم ۵۰ سکه‌ی هدیه می‌گیرد.`)}</p>
+    <div class="ref-code" style="margin-top:0"><b>PYV-48213</b><button class="btn btn-s mini" data-act="copy">${ic('copy','sm')}${T('Copy','کپی')}</button></div>
+    <div class="stats"><div class="stat"><b>${fa(S.invites)}</b><small>${T('Successful invites','دعوت موفق')}</small></div><div class="stat"><b>${fa(400)}</b><small>${T('Bonus coins','سکه‌ی پاداش')}</small></div><div class="stat"><b>${fa(186)}</b><small>${T('10% share','سهم ۱۰٪')}</small></div></div>
+    <div class="acts"><button class="btn btn-p" data-act="share">${ic('share','sm')}${T('Share invite link','ارسال لینک دعوت')}</button></div>`)},
+  transfer(){openSheet(`<div class="big-ic" style="background:rgba(14,165,233,.12);color:#0ea5e9">${ic('send','lg')}</div><h4>${T('Transfer coins','انتقال سکه')}</h4><p class="c">${T('Current balance: ','موجودی فعلی: ')}${fa(S.coins)}${T(' coins. Transfers are instant and free of charge.',' سکه. انتقال فوری و بدون کارمزد است.')}</p>
+    <div class="field" style="margin-top:0"><label>${T('Recipient’s user ID','شناسه‌ی کاربری گیرنده')}</label><div class="inp">${ic('users','sm')}<input class="ltr-in js-tid" inputmode="numeric" placeholder="51204"></div></div>
+    <div class="field"><label>${T('Number of coins','تعداد سکه')}</label><div class="inp">${coin('xs')}<input class="ltr-in js-tam" inputmode="numeric" placeholder="200"></div></div>
+    <div class="acts"><button class="btn btn-ghost" data-act="close">${T('Cancel','انصراف')}</button><button class="btn btn-p" data-act="dotransfer">${ic('send','sm')}${T('Transfer','انتقال')}</button></div>`)},
   dotransfer(el){const id=$('.js-tid').value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).trim(),n=parseInt($('.js-tam').value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)),10);
-    if(!/^\d{4,8}$/.test(id)){toast('شناسه‌ی گیرنده را درست وارد کن','x');return}
-    if(!n||n<10){toast('حداقل انتقال ۱۰ سکه است','x');return}
-    if(n>S.coins){toast('موجودی کافی نیست','x');return}
-    el.disabled=true;el.innerHTML='<span class="spin"></span>در حال انتقال…';
-    setTimeout(()=>{setCoins(-n);addHist('انتقال به کاربر '+faD(id),-n,'send');openSheet(`<div class="big-ic" style="background:var(--ok-soft);color:var(--ok)">${ic('check','lg')}</div><h4>انتقال انجام شد</h4><p class="c">${fa(n)} سکه به کاربر <span class="ltr">${faD(id)}</span> منتقل شد.</p><div class="acts"><button class="btn btn-p" data-act="close">باشه</button></div>`);if(cur==='profile')rerender()},1100)},
+    if(!/^\d{4,8}$/.test(id)){toast(T('Enter a valid recipient ID','شناسه‌ی گیرنده را درست وارد کن'),'x');return}
+    if(!n||n<10){toast(T('The minimum transfer is 10 coins','حداقل انتقال ۱۰ سکه است'),'x');return}
+    if(n>S.coins){toast(T('Insufficient balance','موجودی کافی نیست'),'x');return}
+    el.disabled=true;el.innerHTML='<span class="spin"></span>'+T('Transferring…','در حال انتقال…');
+    setTimeout(()=>{setCoins(-n);addHist(T('Transfer to user ','انتقال به کاربر ')+faD(id),-n,'send');openSheet(`<div class="big-ic" style="background:var(--ok-soft);color:var(--ok)">${ic('check','lg')}</div><h4>${T('Transfer complete','انتقال انجام شد')}</h4><p class="c">${T(`${fa(n)} coins have been sent to user <span class="ltr">${faD(id)}</span>.`,`${fa(n)} سکه به کاربر <span class="ltr">${faD(id)}</span> منتقل شد.`)}</p><div class="acts"><button class="btn btn-p" data-act="close">${T('OK','باشه')}</button></div>`);if(cur==='profile')rerender()},1100)},
   theme(){S.theme=S.theme==='dark'?'light':'dark';$('#app').dataset.theme=S.theme;try{localStorage.setItem('pv-demo',JSON.stringify({theme:S.theme}))}catch(e){}$('.li[data-act=theme] .switch').classList.toggle('on',S.theme==='dark')},
-  notif(el){S.notif=!S.notif;el.querySelector('.switch').classList.toggle('on',S.notif);toast(S.notif?'اعلان کارهای جدید روشن شد':'اعلان‌ها خاموش شد','bell')},
-  notifs(el){el.querySelector('.dot')&&el.querySelector('.dot').remove();openSheet(`<h4>اعلان‌ها</h4><div style="margin-top:14px">
-    ${[['send','#6352f5','سفارش «دنیای عکاسی» به ۶۰٪ رسید','۱۰ دقیقه پیش'],['gift','#e8830c','جایزه‌ی روزانه‌ات آماده است','امروز، ۸:۰۰'],['coins','#119a4e','۳۶ سکه‌ی دیروز قطعی شد','امروز، ۰۰:۱۰'],['tag','#ec4899','تخفیف آخر هفته: با کد PEYVAND10، ۱۰٪ تخفیف بگیر','دیروز']]
-    .map(([i,c,t,d])=>`<div class="notif"><div class="t-ic" style="background:${c}1c;color:${c}">${ic(i,'sm')}</div><div class="grow"><b>${t}</b><small>${d}</small></div></div>`).join('')}</div><div class="acts"><button class="btn btn-ghost" data-act="close">بستن</button></div>`)},
-  support(){openSheet(`<div class="big-ic" style="background:var(--p-soft);color:var(--p)">${ic('headset','lg')}</div><h4>پشتیبانی</h4><p class="c">سؤال یا مشکلت را بنویس؛ معمولاً در کمتر از یک ساعت جواب می‌دهیم.</p>
-    ${['مشکل در سفارش','مشکل در پرداخت','سکه‌ی من ثبت نشد','پیشنهاد و انتقاد'].map((r,i)=>`<div class="opt ${i===0?'on':''}" data-act="pick"><i class="rd"></i><div class="grow"><b>${r}</b></div></div>`).join('')}
-    <div class="acts"><button class="btn btn-ghost" data-act="close">انصراف</button><button class="btn btn-p" data-act="ticket">ثبت تیکت</button></div>`)},
-  ticket(){closeSheet();toast('تیکت ثبت شد؛ کد پیگیری ۲۰۴۱۸','headset')},
-  rules(){openSheet(`<h4>قوانین و حریم خصوصی</h4><ol class="rules">
-    <li>هر کاربر فقط یک حساب در پیوند دارد؛ ساخت چند حساب باعث مسدود شدن می‌شود.</li>
-    <li>عضویت و بازدید فقط به‌صورت دستی و در اپلیکیشن رسمی ایتا انجام می‌شود. پیوند به حساب ایتای شما دسترسی ندارد.</li>
-    <li>سکه‌ی عضویت بعد از ۲۴ ساعت قطعی می‌شود؛ خروج از کانال یا گروه باعث کسر سکه و کاهش امتیاز اعتماد می‌شود.</li>
-    <li>سفارش برای کانال‌های دارای محتوای غیرقانونی، غیراخلاقی یا کلاهبرداری پذیرفته نمی‌شود.</li>
-    <li>سکه ارزش ریالی ندارد و قابل تبدیل به پول نیست.</li>
-    <li>اطلاعات شما فقط برای ارائه‌ی خدمت استفاده می‌شود و در اختیار دیگران قرار نمی‌گیرد.</li></ol>
-    <div class="acts"><button class="btn btn-p" data-act="close">خواندم</button></div>`)},
-  logout(){toast('در نسخه‌ی نمایشی، خروج غیرفعال است','info')}
+  notif(el){S.notif=!S.notif;el.querySelector('.switch').classList.toggle('on',S.notif);toast(S.notif?T('New task alerts are on','اعلان کارهای جدید روشن شد'):T('Alerts are off','اعلان‌ها خاموش شد'),'bell')},
+  notifs(el){el.querySelector('.dot')&&el.querySelector('.dot').remove();openSheet(`<h4>${T('Notifications','اعلان‌ها')}</h4><div style="margin-top:14px">
+    ${[['send','#6352f5',T('Your “Photography World” order has reached 60%','سفارش «دنیای عکاسی» به ۶۰٪ رسید'),T('10 minutes ago','۱۰ دقیقه پیش')],['gift','#e8830c',T('Your daily reward is ready','جایزه‌ی روزانه‌ات آماده است'),T('Today, 8:00 AM','امروز، ۸:۰۰')],['coins','#119a4e',T('36 coins from yesterday have been finalized','۳۶ سکه‌ی دیروز قطعی شد'),T('Today, 12:10 AM','امروز، ۰۰:۱۰')],['tag','#ec4899',T('Weekend offer: get 10% off with code PEYVAND10','تخفیف آخر هفته: با کد PEYVAND10، ۱۰٪ تخفیف بگیر'),T('Yesterday','دیروز')]]
+    .map(([i,c,t,d])=>`<div class="notif"><div class="t-ic" style="background:${c}1c;color:${c}">${ic(i,'sm')}</div><div class="grow"><b>${t}</b><small>${d}</small></div></div>`).join('')}</div><div class="acts"><button class="btn btn-ghost" data-act="close">${T('Close','بستن')}</button></div>`)},
+  support(){openSheet(`<div class="big-ic" style="background:var(--p-soft);color:var(--p)">${ic('headset','lg')}</div><h4>${T('Support','پشتیبانی')}</h4><p class="c">${T('Tell us what you need help with. We usually reply within an hour.','سؤال یا مشکلت را بنویس؛ معمولاً در کمتر از یک ساعت جواب می‌دهیم.')}</p>
+    ${[T('A problem with an order','مشکل در سفارش'),T('A problem with a payment','مشکل در پرداخت'),T('Missing coins','سکه‌ی من ثبت نشد'),T('Feedback or suggestions','پیشنهاد و انتقاد')].map((r,i)=>`<div class="opt ${i===0?'on':''}" data-act="pick"><i class="rd"></i><div class="grow"><b>${r}</b></div></div>`).join('')}
+    <div class="acts"><button class="btn btn-ghost" data-act="close">${T('Cancel','انصراف')}</button><button class="btn btn-p" data-act="ticket">${T('Open a ticket','ثبت تیکت')}</button></div>`)},
+  ticket(){closeSheet();toast(T('Ticket opened. Reference number: 20418','تیکت ثبت شد؛ کد پیگیری ۲۰۴۱۸'),'headset')},
+  rules(){openSheet(`<h4>${T('Rules and privacy','قوانین و حریم خصوصی')}</h4><ol class="rules">
+    <li>${T('Each person may have only one Peyvand account. Creating multiple accounts leads to suspension.','هر کاربر فقط یک حساب در پیوند دارد؛ ساخت چند حساب باعث مسدود شدن می‌شود.')}</li>
+    <li>${T('Joining and viewing are done manually in the official Eitaa app. Peyvand has no access to your Eitaa account.','عضویت و بازدید فقط به‌صورت دستی و در اپلیکیشن رسمی ایتا انجام می‌شود. پیوند به حساب ایتای شما دسترسی ندارد.')}</li>
+    <li>${T('Membership coins are finalized after 24 hours. Leaving a channel or group results in a coin deduction and a lower trust score.','سکه‌ی عضویت بعد از ۲۴ ساعت قطعی می‌شود؛ خروج از کانال یا گروه باعث کسر سکه و کاهش امتیاز اعتماد می‌شود.')}</li>
+    <li>${T('Orders for channels with illegal, indecent, or fraudulent content are not accepted.','سفارش برای کانال‌های دارای محتوای غیرقانونی، غیراخلاقی یا کلاهبرداری پذیرفته نمی‌شود.')}</li>
+    <li>${T('Coins have no cash value and cannot be exchanged for money.','سکه ارزش ریالی ندارد و قابل تبدیل به پول نیست.')}</li>
+    <li>${T('Your data is used only to provide the service and is never shared with others.','اطلاعات شما فقط برای ارائه‌ی خدمت استفاده می‌شود و در اختیار دیگران قرار نمی‌گیرد.')}</li></ol>
+    <div class="acts"><button class="btn btn-p" data-act="close">${T('Got it','خواندم')}</button></div>`)},
+  logout(){toast(T('Logging out is disabled in this demo','در نسخه‌ی نمایشی، خروج غیرفعال است'),'info')}
 };
-function payView(p){const tot=Math.round(p.c*(1+p.b/100)),price=Math.round(p.p*(1-S.disc/100)),i=PACKS.indexOf(p);
-  openSheet(`<div class="big-ic" style="background:var(--gold-soft)">${coin('xl')}</div><h4>${fa(tot)} سکه</h4><p class="c">${p.b?`شامل ${fa(Math.round(p.c*p.b/100))} سکه‌ی هدیه`:'بسته‌ی شروع'}</p>
-  <div class="opt ${S.pay===0?'on':''}" data-act="pick" data-pay="0"><i class="rd"></i><div class="grow"><b>پرداخت درون‌برنامه‌ای</b><small>بازار یا مایکت، بدون وارد کردن کارت</small></div>${ic('phone')}</div>
-  <div class="opt ${S.pay===1?'on':''}" data-act="pick" data-pay="1"><i class="rd"></i><div class="grow"><b>درگاه بانکی</b><small>همه‌ی کارت‌های عضو شتاب</small></div>${ic('card')}</div>
-  <div class="field"><label>کد تخفیف<span>برای امتحان: PEYVAND10</span></label><div class="inp">${ic('tag','sm')}<input class="ltr-in js-code" placeholder="CODE" value="${S.disc?'PEYVAND10':''}"><button class="btn btn-s mini" data-act="applycode" data-i="${i}">اعمال</button></div></div>
-  <div class="card sum" style="box-shadow:none">${S.disc?`<div class="r"><span>قیمت</span><b style="text-decoration:line-through;color:var(--muted)">${fa(p.p)} تومان</b></div><div class="r"><span>تخفیف</span><b style="color:var(--ok)">${fa(S.disc)}٪</b></div>`:''}<div class="r tot"><span>مبلغ قابل پرداخت</span><b>${fa(price)} <small style="font-size:12px;font-weight:600">تومان</small></b></div></div>
-  <div class="acts"><button class="btn btn-p big" data-act="pay" data-i="${i}">${ic('shield','sm')}پرداخت امن ${fa(price)} تومان</button></div>`)}
-function done1(){S.done++;S.mt++;const r=$('.ring');if(r){r.style.setProperty('--v',S.done/S.limit*100);$('.js-done').textContent=fa(S.done);r.parentElement.querySelector('b').textContent=`${fa(S.done)} از ${fa(S.limit)} کار امروز`}}
-function syncOrder(o){$$(`[data-oid="${o.id}"]`).forEach(c=>{c.querySelector('.bar i').style.width=o.done/o.qty*100+'%';c.querySelector('.js-prog').textContent=`${fa(o.done)} از ${fa(o.qty)}`;const ch=c.querySelector('.st');if(ch)ch.outerHTML=stChip(o.st)})}
+function payView(p){const tot=Math.round(p.c*(1+p.b/100)),price=T(Math.round(p.p*(100-S.disc))/100,Math.round(p.p*(1-S.disc/100))),i=PACKS.indexOf(p);
+  openSheet(`<div class="big-ic" style="background:var(--gold-soft)">${coin('xl')}</div><h4>${fa(tot)}${T(' coins',' سکه')}</h4><p class="c">${p.b?`${T('Includes ','شامل ')}${fa(Math.round(p.c*p.b/100))}${T(' bonus coins',' سکه‌ی هدیه')}`:T('Starter pack','بسته‌ی شروع')}</p>
+  <div class="opt ${S.pay===0?'on':''}" data-act="pick" data-pay="0"><i class="rd"></i><div class="grow"><b>${T('In-app purchase','پرداخت درون‌برنامه‌ای')}</b><small>${T('Cafe Bazaar or Myket, no card details needed','بازار یا مایکت، بدون وارد کردن کارت')}</small></div>${ic('phone')}</div>
+  <div class="opt ${S.pay===1?'on':''}" data-act="pick" data-pay="1"><i class="rd"></i><div class="grow"><b>${T('Bank payment gateway','درگاه بانکی')}</b><small>${T('All Iranian bank cards (Shetab network)','همه‌ی کارت‌های عضو شتاب')}</small></div>${ic('card')}</div>
+  <div class="field"><label>${T('Discount code','کد تخفیف')}<span>${T('Try PEYVAND10','برای امتحان: PEYVAND10')}</span></label><div class="inp">${ic('tag','sm')}<input class="ltr-in js-code" placeholder="CODE" value="${S.disc?'PEYVAND10':''}"><button class="btn btn-s mini" data-act="applycode" data-i="${i}">${T('Apply','اعمال')}</button></div></div>
+  <div class="card sum" style="box-shadow:none">${S.disc?`<div class="r"><span>${T('Price','قیمت')}</span><b style="text-decoration:line-through;color:var(--muted)">${mon(p.p)}</b></div><div class="r"><span>${T('Discount','تخفیف')}</span><b style="color:var(--ok)">${fa(S.disc)}${T('%','٪')}</b></div>`:''}<div class="r tot"><span>${T('Total due','مبلغ قابل پرداخت')}</span><b>${mon(price,' style="font-size:12px;font-weight:600"')}</b></div></div>
+  <div class="acts"><button class="btn btn-p big" data-act="pay" data-i="${i}">${ic('shield','sm')}${T(`Pay ${mon(price)} securely`,`پرداخت امن ${fa(price)} تومان`)}</button></div>`)}
+function done1(){S.done++;S.mt++;const r=$('.ring');if(r){r.style.setProperty('--v',S.done/S.limit*100);$('.js-done').textContent=fa(S.done);r.parentElement.querySelector('b').textContent=`${fa(S.done)}${T(' of ',' از ')}${fa(S.limit)}${T(' tasks today',' کار امروز')}`}}
+function syncOrder(o){$$(`[data-oid="${o.id}"]`).forEach(c=>{c.querySelector('.bar i').style.width=o.done/o.qty*100+'%';c.querySelector('.js-prog').textContent=`${fa(o.done)}${T(' of ',' از ')}${fa(o.qty)}`;const ch=c.querySelector('.st');if(ch)ch.outerHTML=stChip(o.st)})}
 
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=A[el.dataset.act];if(f){e.preventDefault();f(el,e)}});
 document.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;
@@ -752,10 +799,11 @@ document.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;
   updateCost()});
 
 /* live order progress */
-setInterval(()=>{S.orders.forEach(o=>{if(o.st!=='run')return;o.done=Math.min(o.qty,o.done+Math.ceil(o.qty*(.008+Math.random()*.02)));if(o.done>=o.qty){o.st='done';toast(`سفارش «${o.name}» تکمیل شد`)}syncOrder(o)})},2600);
+setInterval(()=>{S.orders.forEach(o=>{if(o.st!=='run')return;o.done=Math.min(o.qty,o.done+Math.ceil(o.qty*(.008+Math.random()*.02)));if(o.done>=o.qty){o.st='done';toast(T(`Your order for “${o.name}” is complete`,`سفارش «${o.name}» تکمیل شد`))}syncOrder(o)})},2600);
 
 /* init */
-(function(){const app=$('#app');app.dataset.theme=S.theme;const h=new Date().getHours();$('.js-greet').textContent=h<12?'صبح بخیر':h<17?'روز بخیر':'عصر بخیر';
+applyText();$('#langBtn').onclick=A.lang;{const b=$('.js-lang');b.textContent=T('فا','EN');b.lang=T('fa','en');b.setAttribute('aria-label',T('فارسی','English'))}
+(function(){const app=$('#app');app.dataset.theme=S.theme;const h=new Date().getHours();$('.js-greet').textContent=h<12?T('Good morning','صبح بخیر'):h<17?T('Good afternoon','روز بخیر'):T('Good evening','عصر بخیر');
   const tm=()=>{const d=new Date();$('.js-time').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};tm();setInterval(tm,30000);
   $('.js-pill').textContent=fa(S.coins);go('home');setTimeout(()=>$('#splash').classList.add('out'),1100)})();
 </script>

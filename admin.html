@@ -1,10 +1,20 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>پیوند | پنل مدیریت</title>
+<title>Peyvand · Admin Panel</title>
+<meta name="description" content="Admin panel for a channel growth app: orders, users, fraud alerts, coin packs, and settings. Interactive demo with sample data.">
+<script>
+/* English by default; Persian with ?lang=fa or the language button. */
+(function () {
+  var l = 'en', q = new URLSearchParams(location.search).get('lang');
+  try { if (localStorage.getItem('peyvand-lang') === 'fa') l = 'fa'; } catch (e) { /* storage blocked */ }
+  if (q === 'fa' || q === 'en') { l = q; try { localStorage.setItem('peyvand-lang', q); } catch (e) { /* storage blocked */ } }
+  document.documentElement.lang = l; document.documentElement.dir = l === 'fa' ? 'rtl' : 'ltr';
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap">
@@ -15,6 +25,7 @@
   --ok:#119a4e;--ok-soft:rgba(17,154,78,.1);--warn:#c77700;--warn-soft:rgba(232,147,12,.13);--bad:#d93d42;--bad-soft:rgba(229,72,77,.1);
   --sh:0 4px 20px rgba(28,32,88,.05)}
 body{font-family:"Vazirmatn",Tahoma,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+html[lang="en"] body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 button,input,select{font-family:inherit}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -23,19 +34,19 @@ button,input,select{font-family:inherit}
 .side{width:256px;flex:none;background:#10122a;color:#c9cce6;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:900;font-size:21px;padding:0 8px 22px}
 .brand small{display:block;font-size:11px;font-weight:500;color:#8c90b4}
-.nav{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:13px;cursor:pointer;font-weight:600;font-size:14px;border:0;background:none;color:inherit;text-align:right;width:100%;transition:background-color .2s,color .2s}
+.nav{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:13px;cursor:pointer;font-weight:600;font-size:14px;border:0;background:none;color:inherit;text-align:start;width:100%;transition:background-color .2s,color .2s}
 .nav:hover{background:rgba(255,255,255,.05);color:#fff}
 .nav.on{background:linear-gradient(135deg,rgba(123,92,255,.9),rgba(79,116,255,.9));color:#fff;box-shadow:0 8px 20px rgba(79,116,255,.3)}
-.nav .cnt{margin-right:auto;background:#e5484d;color:#fff;font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px}
+.nav .cnt{margin-inline-start:auto;background:#e5484d;color:#fff;font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px}
 .side-f{margin-top:auto;font-size:12px;color:#8c90b4;line-height:1.9;padding:14px;border-radius:14px;background:rgba(255,255,255,.04)}
 .side-f a{color:#b9b2ff;text-decoration:none;font-weight:700}
 .main{flex:1;min-width:0;padding:24px 28px 40px}
 .head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 .head h1{font-size:24px;font-weight:900}
 .head small{color:var(--muted);font-size:13px}
-.search{margin-right:auto;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 12px;width:280px;color:var(--muted)}
+.search{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 12px;width:280px;color:var(--muted)}
 .search input{border:0;outline:0;background:none;padding:11px 0;flex:1;font-size:13.5px;color:var(--text)}
-.me{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);padding:6px 6px 6px 14px;border-radius:14px}
+.me{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);padding:6px;padding-inline-end:14px;border-radius:14px}
 .me i{width:34px;height:34px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
 .me b{font-size:13px;display:block}.me small{font-size:11px}
 .page{display:none}.page.on{display:block;animation:rise .4s cubic-bezier(.2,.8,.2,1)}
@@ -52,7 +63,7 @@ button,input,select{font-family:inherit}
 .kpi .v small{font-size:13px;color:var(--muted);font-weight:600}
 .delta{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px}
 .delta.up{background:var(--ok-soft);color:var(--ok)}.delta.down{background:var(--bad-soft);color:var(--bad)}
-.delta+span{color:var(--muted);font-size:12px;margin-right:6px}
+.delta+span{color:var(--muted);font-size:12px;margin-inline-start:6px}
 .grid2{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-top:16px}
 .chart{position:relative}
 .chart svg{display:block;width:100%;overflow:visible}
@@ -64,17 +75,17 @@ button,input,select{font-family:inherit}
 .range-tabs button.on{background:var(--surface);color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,.06)}
 .mix{display:flex;gap:2px;height:16px;margin:8px 0 12px}
 .mix div{border-radius:4px;position:relative}
-.mix div span{position:absolute;bottom:22px;right:0;font-size:12.5px;font-weight:800;color:var(--text);white-space:nowrap}
+.mix div span{position:absolute;bottom:22px;inset-inline-start:0;font-size:12.5px;font-weight:800;color:var(--text);white-space:nowrap}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:18px}
-.legend b{color:var(--text);margin-right:2px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px;vertical-align:-1px}
+.legend b{color:var(--text);margin-inline-start:2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
 .facts{display:grid;gap:0}
 .fact{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .fact b{color:var(--text);font-size:14px}
 .tbl-wrap{overflow-x:auto;margin:0 -20px -20px;padding:0 20px 8px}
 table{width:100%;border-collapse:collapse;min-width:760px}
 table.sm{min-width:520px}
-th{text-align:right;font-size:12px;font-weight:700;color:var(--muted);padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{text-align:start;font-size:12px;font-weight:700;color:var(--muted);padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:12px 10px;border-bottom:1px solid var(--grid);font-size:13.5px;white-space:nowrap;vertical-align:middle}
 tr:last-child td{border-bottom:0}
 tbody tr{transition:background-color .15s}
@@ -100,7 +111,7 @@ tbody tr:hover{background:var(--surface-2)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
 .chip.on{background:var(--text);color:#fff;border-color:var(--text)}
-.filters .search{margin-right:auto;width:240px}
+.filters .search{margin-inline-start:auto;width:240px}
 .trust{display:flex;align-items:center;gap:8px}
 .trust .b{width:70px;height:6px;border-radius:9px;background:var(--grid);overflow:hidden}
 .trust .b i{display:block;height:100%}
@@ -119,8 +130,8 @@ tbody tr:hover{background:var(--surface-2)}
 .inp:focus{border-color:var(--p);box-shadow:0 0 0 4px var(--p-soft)}
 .inp.num{direction:ltr;text-align:left;width:110px}
 .switch{width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;transition:background-color .3s;flex:none;cursor:pointer;display:inline-block;border:0}
-.switch::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .3s cubic-bezier(.3,.9,.3,1.2)}
-.switch.on{background:var(--p)}.switch.on::after{transform:translateX(-18px)}
+.switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .3s cubic-bezier(.3,.9,.3,1.2)}
+.switch.on{background:var(--p)}.switch.on::after{transform:translateX(18px)}[dir="rtl"] .switch.on::after{transform:translateX(-18px)}
 .sets{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
 .set:first-of-type{border-top:0}
@@ -141,7 +152,7 @@ tbody tr:hover{background:var(--surface-2)}
   .js-nav{display:flex;gap:6px}
   .nav{width:auto;flex:none;padding:9px 12px;font-size:13px}
   .main{padding:18px 16px 32px}
-  .head{flex-wrap:wrap}.head .search{order:3;width:100%;margin:0}.me{margin-right:auto}
+  .head{flex-wrap:wrap}.head .search{order:3;width:100%;margin:0}.me{margin-inline-start:auto}
   .kpi .v{font-size:23px}
   .filters .search{width:100%}
   .fr{flex-wrap:wrap}.fr .acts{width:100%}
@@ -153,60 +164,78 @@ tbody tr:hover{background:var(--surface-2)}
 <body>
 <div class="shell">
   <aside class="side">
-    <div class="brand"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b5cff"/><stop offset=".55" stop-color="#4f74ff"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><rect width="48" height="48" rx="15" fill="url(#lg)"/><circle cx="19" cy="24" r="8.2" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="29" cy="24" r="8.2" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3.6"/></svg><div>پیوند<small>پنل مدیریت</small></div></div>
+    <div class="brand"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b5cff"/><stop offset=".55" stop-color="#4f74ff"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><rect width="48" height="48" rx="15" fill="url(#lg)"/><circle cx="19" cy="24" r="8.2" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="29" cy="24" r="8.2" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3.6"/></svg><div><tr-text data-fa="پیوند">Peyvand</tr-text><small data-fa="پنل مدیریت">Admin panel</small></div></div>
     <div class="js-nav"></div>
-    <div class="side-f">نسخه‌ی نمایشی پنل؛ داده‌ها ساختگی هستند.<br><a href="index.html">← بازگشت به اپلیکیشن</a></div>
+    <div class="side-f"><tr-text data-fa="نسخه‌ی نمایشی پنل؛ داده‌ها ساختگی هستند.">Demo panel with sample data.</tr-text><br><a href="index.html" data-fa="← بازگشت به اپلیکیشن">← Back to the app</a></div>
   </aside>
   <div class="main">
-    <header class="head"><div><h1 class="js-title">داشبورد</h1><small class="js-date"></small></div>
-      <label class="search"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input placeholder="جستجوی کاربر، سفارش یا کانال…" class="js-gsearch"></label>
-      <div class="me"><i>م</i><div><b>مدیر سیستم</b><small class="sub" style="color:var(--muted)">دسترسی کامل</small></div></div></header>
+    <header class="head"><div><h1 class="js-title" data-fa="داشبورد">Dashboard</h1><small class="js-date"></small></div>
+      <label class="search"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input placeholder="Search users, orders, or channels…" data-fa-placeholder="جستجوی کاربر، سفارش یا کانال…" class="js-gsearch"></label>
+      <button class="btn btn-g" id="langBtn" type="button" lang="fa">فارسی</button>
+      <div class="me"><i data-fa="م">A</i><div><b data-fa="مدیر سیستم">System Admin</b><small class="sub" style="color:var(--muted)" data-fa="دسترسی کامل">Full access</small></div></div></header>
 
     <section class="page on" id="p-dash">
       <div class="kpis js-kpis"></div>
       <div class="grid2">
-        <div class="card"><div class="ch"><div><h3>فروش سکه</h3><div class="sub">میلیون تومان، به تفکیک روز</div></div><div class="range-tabs js-rt"><button data-r="7">۷ روز</button><button class="on" data-r="14">۱۴ روز</button><button data-r="30">۳۰ روز</button></div></div>
+        <div class="card"><div class="ch"><div><h3 data-fa="فروش سکه">Coin sales</h3><div class="sub" data-fa="میلیون تومان، به تفکیک روز">Thousands of US dollars per day</div></div><div class="range-tabs js-rt"><button data-r="7" data-fa="۷ روز">7 days</button><button class="on" data-r="14" data-fa="۱۴ روز">14 days</button><button data-r="30" data-fa="۳۰ روز">30 days</button></div></div>
           <div class="chart" id="sales"><div class="tip" id="tip"></div></div></div>
-        <div class="card"><div class="ch"><div><h3>ترکیب سفارش‌ها</h3><div class="sub">۳۰ روز اخیر، بر اساس تعداد</div></div></div>
-          <div class="mix" role="img" aria-label="ممبر کانال ۵۲ درصد، ممبر گروه ۱۶ درصد، بازدید ۳۲ درصد"><div style="flex:52;background:var(--s1)"></div><div style="flex:16;background:var(--s3)"></div><div style="flex:32;background:var(--s2)"></div></div>
-          <div class="legend"><span><i style="background:var(--s1)"></i>ممبر کانال <b>۵۲٪</b></span><span><i style="background:var(--s3)"></i>ممبر گروه <b>۱۶٪</b></span><span><i style="background:var(--s2)"></i>بازدید <b>۳۲٪</b></span></div>
+        <div class="card"><div class="ch"><div><h3 data-fa="ترکیب سفارش‌ها">Order mix</h3><div class="sub" data-fa="۳۰ روز اخیر، بر اساس تعداد">Last 30 days, by number of orders</div></div></div>
+          <div class="mix" role="img" aria-label="Channel members 52 percent, group members 16 percent, views 32 percent" data-fa-aria-label="ممبر کانال ۵۲ درصد، ممبر گروه ۱۶ درصد، بازدید ۳۲ درصد"><div style="flex:52;background:var(--s1)"></div><div style="flex:16;background:var(--s3)"></div><div style="flex:32;background:var(--s2)"></div></div>
+          <div class="legend"><span><i style="background:var(--s1)"></i><tr-text data-fa="ممبر کانال">Channel members</tr-text> <b data-fa="۵۲٪">52%</b></span><span><i style="background:var(--s3)"></i><tr-text data-fa="ممبر گروه">Group members</tr-text> <b data-fa="۱۶٪">16%</b></span><span><i style="background:var(--s2)"></i><tr-text data-fa="بازدید">Views</tr-text> <b data-fa="۳۲٪">32%</b></span></div>
           <div class="facts">
-            <div class="fact"><span>میانگین زمان شروع سفارش</span><b>۱۸ دقیقه</b></div>
-            <div class="fact"><span>سکه‌ی کسرشده بابت خروج زودهنگام</span><b>۳٬۲۴۰</b></div>
-            <div class="fact"><span>کاربران جدید امروز</span><b>۸۴۲</b></div>
-            <div class="fact"><span>عضویت‌های تأییدشده امروز</span><b>۲۱٬۳۶۰</b></div></div></div>
+            <div class="fact"><span data-fa="میانگین زمان شروع سفارش">Average time to start an order</span><b data-fa="۱۸ دقیقه">18 minutes</b></div>
+            <div class="fact"><span data-fa="سکه‌ی کسرشده بابت خروج زودهنگام">Coins deducted for early exits</span><b data-fa="۳٬۲۴۰">3,240</b></div>
+            <div class="fact"><span data-fa="کاربران جدید امروز">New users today</span><b data-fa="۸۴۲">842</b></div>
+            <div class="fact"><span data-fa="عضویت‌های تأییدشده امروز">Memberships verified today</span><b data-fa="۲۱٬۳۶۰">21,360</b></div></div></div>
       </div>
       <div class="grid2">
-        <div class="card"><div class="ch"><div><h3>آخرین سفارش‌ها</h3><div class="sub">به‌روزرسانی زنده</div></div><button class="btn btn-s" data-go="orders">همه‌ی سفارش‌ها</button></div><div class="tbl-wrap"><table class="sm"><thead><tr><th>کانال</th><th>نوع</th><th>پیشرفت</th><th>وضعیت</th></tr></thead><tbody class="js-recent"></tbody></table></div></div>
-        <div class="card"><div class="ch"><div><h3>هشدارهای تقلب</h3><div class="sub">نیازمند بررسی</div></div><button class="btn btn-d" data-go="fraud">بررسی</button></div><div class="js-fraudmini"></div></div>
+        <div class="card"><div class="ch"><div><h3 data-fa="آخرین سفارش‌ها">Latest orders</h3><div class="sub" data-fa="به‌روزرسانی زنده">Updating live</div></div><button class="btn btn-s" data-go="orders" data-fa="همه‌ی سفارش‌ها">All orders</button></div><div class="tbl-wrap"><table class="sm"><thead><tr><th data-fa="کانال">Channel</th><th data-fa="نوع">Type</th><th data-fa="پیشرفت">Progress</th><th data-fa="وضعیت">Status</th></tr></thead><tbody class="js-recent"></tbody></table></div></div>
+        <div class="card"><div class="ch"><div><h3 data-fa="هشدارهای تقلب">Fraud alerts</h3><div class="sub" data-fa="نیازمند بررسی">Needs review</div></div><button class="btn btn-d" data-go="fraud" data-fa="بررسی">Review</button></div><div class="js-fraudmini"></div></div>
       </div>
     </section>
 
     <section class="page" id="p-orders"><div class="card">
       <div class="filters js-ofilters"></div>
-      <div class="tbl-wrap"><table><thead><tr><th>کد</th><th>کانال</th><th>سفارش‌دهنده</th><th>نوع</th><th>تعداد</th><th>پیشرفت</th><th>وضعیت</th><th>ثبت</th><th>عملیات</th></tr></thead><tbody class="js-orders"></tbody></table></div></div></section>
+      <div class="tbl-wrap"><table><thead><tr><th data-fa="کد">Order no.</th><th data-fa="کانال">Channel</th><th data-fa="سفارش‌دهنده">Customer</th><th data-fa="نوع">Type</th><th data-fa="تعداد">Quantity</th><th data-fa="پیشرفت">Progress</th><th data-fa="وضعیت">Status</th><th data-fa="ثبت">Placed</th><th data-fa="عملیات">Actions</th></tr></thead><tbody class="js-orders"></tbody></table></div></div></section>
 
     <section class="page" id="p-users"><div class="card">
       <div class="filters js-ufilters"></div>
-      <div class="tbl-wrap"><table><thead><tr><th>کاربر</th><th>شماره</th><th>موجودی</th><th>امتیاز اعتماد</th><th>کار امروز</th><th>دستگاه</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody class="js-users"></tbody></table></div></div></section>
+      <div class="tbl-wrap"><table><thead><tr><th data-fa="کاربر">User</th><th data-fa="شماره">Phone</th><th data-fa="موجودی">Balance</th><th data-fa="امتیاز اعتماد">Trust score</th><th data-fa="کار امروز">Tasks today</th><th data-fa="دستگاه">Device</th><th data-fa="وضعیت">Status</th><th data-fa="عملیات">Actions</th></tr></thead><tbody class="js-users"></tbody></table></div></div></section>
 
     <section class="page" id="p-fraud"><div class="fraud js-fraud"></div></section>
 
-    <section class="page" id="p-packs"><div class="card"><div class="ch"><div><h3>بسته‌های سکه</h3><div class="sub">قیمت، هدیه و برچسب هر بسته؛ تغییرات بلافاصله در اپ اعمال می‌شود.</div></div><button class="btn btn-s js-addpack"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>افزودن بسته</button></div>
-      <div class="tbl-wrap"><table><thead><tr><th>سکه</th><th>هدیه (٪)</th><th>قیمت (تومان)</th><th>جمع سکه</th><th>برچسب</th><th>فعال</th><th></th></tr></thead><tbody class="js-packs"></tbody></table></div>
-      <div class="save-bar"><button class="btn btn-p lg js-save">ذخیره‌ی تغییرات</button></div></div></section>
+    <section class="page" id="p-packs"><div class="card"><div class="ch"><div><h3 data-fa="بسته‌های سکه">Coin packs</h3><div class="sub" data-fa="قیمت، هدیه و برچسب هر بسته؛ تغییرات بلافاصله در اپ اعمال می‌شود.">Set the price, bonus, and label of each pack. Changes appear in the app immediately.</div></div><button class="btn btn-s js-addpack"><svg class="ic sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><tr-text data-fa="افزودن بسته">Add pack</tr-text></button></div>
+      <div class="tbl-wrap"><table><thead><tr><th data-fa="سکه">Coins</th><th data-fa="هدیه (٪)">Bonus (%)</th><th data-fa="قیمت (تومان)">Price (USD)</th><th data-fa="جمع سکه">Total coins</th><th data-fa="برچسب">Label</th><th data-fa="فعال">Active</th><th></th></tr></thead><tbody class="js-packs"></tbody></table></div>
+      <div class="save-bar"><button class="btn btn-p lg js-save" data-fa="ذخیره‌ی تغییرات">Save changes</button></div></div></section>
 
-    <section class="page" id="p-settings"><div class="sets js-sets"></div><div class="save-bar"><button class="btn btn-g lg js-reset">بازگردانی</button><button class="btn btn-p lg js-save">ذخیره‌ی تنظیمات</button></div></section>
+    <section class="page" id="p-settings"><div class="sets js-sets"></div><div class="save-bar"><button class="btn btn-g lg js-reset" data-fa="بازگردانی">Reset</button><button class="btn btn-p lg js-save" data-fa="ذخیره‌ی تنظیمات">Save settings</button></div></section>
 
-    <p class="demo">پیوند، پنل مدیریت نسخه‌ی ۱٫۰ (نمایشی)</p>
+    <p class="demo" data-fa="پیوند، پنل مدیریت نسخه‌ی ۱٫۰ (نمایشی)">Peyvand admin panel, version 1.0 (demo)</p>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
+/* ---------- language: English text lives in the page, Persian in data-fa ---------- */
+const LANG_KEY = 'peyvand-lang', TITLES = {"en": "Peyvand · Admin Panel", "fa": "پیوند | پنل مدیریت"};
+let lang = document.documentElement.lang === 'fa' ? 'fa' : 'en';
+const T = (en, fa) => (lang === 'fa' ? fa : en);
+const LANG_ATTRS = ['aria-label', 'placeholder', 'title', 'alt'];
+function applyText() {
+  document.documentElement.lang = lang; document.documentElement.dir = T('ltr', 'rtl'); document.title = TITLES[lang];
+  document.querySelectorAll('[data-fa]').forEach(el => { el._en ??= el.textContent; el.textContent = T(el._en, el.dataset.fa); });
+  LANG_ATTRS.forEach(a => document.querySelectorAll(`[data-fa-${a}]`).forEach(el => {
+    const k = '_en_' + a; el[k] ??= el.getAttribute(a); el.setAttribute(a, T(el[k], el.getAttribute('data-fa-' + a))); }));
+  const b = document.getElementById('langBtn'); b.textContent = T('فارسی', 'English'); b.lang = T('fa', 'en');
+}
+function switchLang() {
+  lang = T('fa', 'en');
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* storage blocked */ }
+  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const fa=n=>Number(n).toLocaleString('fa-IR');
-const fd=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const fa=n=>Number(n).toLocaleString(T('en-US','fa-IR'));
+const fd=n=>lang==='en'?String(n):String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const I={grid:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
   send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
   alert:'<path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/>',coins:'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/>',
@@ -224,113 +253,113 @@ function toast(m,i='check'){const t=$('#toast');t.innerHTML=ic(i,'sm')+m;t.class
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 
 /* ---------- data ---------- */
-const CH=['دنیای عکاسی','گروه عکاسان','آشپزی با مهتاب','فناوری روز','کتاب‌خوان','زبان انگلیسی در ۵ دقیقه','دکوراسیون خانه','سفرنامه ایران','بازار موبایل','ورزش در خانه','اخبار اقتصادی','خبر فوری','گل و گیاه آپارتمانی','پوشاک زمستانه','عکاسی با موبایل'];
-const NM=['نگار رحیمی','علی محمدی','مریم کاظمی','رضا احمدی','زهرا موسوی','حسین کریمی','سارا جعفری','مهدی رضایی','فاطمه حسینی','امیر نوری','لیلا صادقی','محمد یزدانی'];
-const TL={channel:'ممبر کانال',group:'ممبر گروه',view:'بازدید'};
-const STS={run:['st-run','در حال انجام','clock'],done:['st-done','تکمیل شد','check'],q:['st-q','در صف','clock'],pause:['st-pause','متوقف','pause']};
-const ORD=CH.map((c,i)=>{const r=rnd(),type=c.startsWith('گروه')?'group':r<.5?'channel':r<.68?'group':'view',qty=type==='channel'?[500,1000,2000,3000,5000][i%5]:type==='group'?[200,300,500,1000][i%4]:[1000,5000,10000,20000][i%4];
+const CH=[T('Photography World','دنیای عکاسی'),T('Photographers Group','گروه عکاسان'),T('Cooking with Mahtab','آشپزی با مهتاب'),T('Tech Today','فناوری روز'),T('Bookworm','کتاب‌خوان'),T('English in 5 Minutes','زبان انگلیسی در ۵ دقیقه'),T('Home Decor','دکوراسیون خانه'),T('Iran Travel Diary','سفرنامه ایران'),T('Mobile Market','بازار موبایل'),T('Home Workouts','ورزش در خانه'),T('Business News','اخبار اقتصادی'),T('Breaking News','خبر فوری'),T('Houseplants','گل و گیاه آپارتمانی'),T('Winter Clothing','پوشاک زمستانه'),T('Phone Photography','عکاسی با موبایل')];
+const NM=[T('Negar Rahimi','نگار رحیمی'),T('Ali Mohammadi','علی محمدی'),T('Maryam Kazemi','مریم کاظمی'),T('Reza Ahmadi','رضا احمدی'),T('Zahra Mousavi','زهرا موسوی'),T('Hossein Karimi','حسین کریمی'),T('Sara Jafari','سارا جعفری'),T('Mahdi Rezaei','مهدی رضایی'),T('Fatemeh Hosseini','فاطمه حسینی'),T('Amir Nouri','امیر نوری'),T('Leila Sadeghi','لیلا صادقی'),T('Mohammad Yazdani','محمد یزدانی')];
+const TL={channel:T('Channel members','ممبر کانال'),group:T('Group members','ممبر گروه'),view:T('Views','بازدید')};
+const STS={run:['st-run',T('In progress','در حال انجام'),'clock'],done:['st-done',T('Completed','تکمیل شد'),'check'],q:['st-q',T('Queued','در صف'),'clock'],pause:['st-pause',T('Paused','متوقف'),'pause']};
+const ORD=CH.map((c,i)=>{const r=rnd(),type=i===1?'group':r<.5?'channel':r<.68?'group':'view',qty=type==='channel'?[500,1000,2000,3000,5000][i%5]:type==='group'?[200,300,500,1000][i%4]:[1000,5000,10000,20000][i%4];
   const st=i<6?'run':i<8?'q':i===9?'pause':'done';const done=st==='done'?qty:st==='q'?0:Math.round(qty*(.15+rnd()*.7));
-  return {id:2391-i,ch:c,by:NM[i%NM.length],type,qty,done,st,t:i<3?`${fa(5+i*14)} دقیقه پیش`:i<8?`${fa(i-1)} ساعت پیش`:'دیروز'}});
-const USR=NM.map((n,i)=>({id:48213+i*317,n,ph:'۰۹۱'+fa(i%10)+' ••• '+fa(1000+Math.floor(rnd()*8999)).replace(/٬/g,''),coins:Math.round(200+rnd()*9000),trust:i===4?38:i===9?54:Math.round(70+rnd()*30),today:Math.round(rnd()*100),dev:i===4?3:1,ban:i===4}));
+  return {id:2391-i,ch:c,by:NM[i%NM.length],type,qty,done,st,t:i<3?`${fa(5+i*14)}${T(' minutes ago',' دقیقه پیش')}`:i<8?`${fa(i-1)}${T(' hours ago',' ساعت پیش')}`:T('Yesterday','دیروز')}});
+const USR=NM.map((n,i)=>({id:48213+i*317,n,ph:T('+98 91','۰۹۱')+fa(i%10)+' ••• '+fa(1000+Math.floor(rnd()*8999)).replace(/[٬,]/g,''),coins:Math.round(200+rnd()*9000),trust:i===4?38:i===9?54:Math.round(70+rnd()*30),today:Math.round(rnd()*100),dev:i===4?3:1,ban:i===4}));
 let FR=[
-  {sev:'hi',t:'چند حساب روی یک دستگاه',u:'زهرا موسوی',d:'۳ حساب پیوند از یک دستگاه وارد شده‌اند و همه روی کانال‌های یکسان عضو شده‌اند.',time:'۱۲ دقیقه پیش'},
-  {sev:'hi',t:'خروج پس از دریافت سکه',u:'امیر نوری',d:'۱۸ بار در ۷ روز گذشته بعد از قطعی شدن سکه از کانال خارج شده است.',time:'۴۰ دقیقه پیش'},
-  {sev:'md',t:'سرعت غیرعادی انجام کار',u:'مهدی رضایی',d:'۴۰ کار در کمتر از ۲ دقیقه؛ فاصله‌ی زمانی کارها از رفتار انسانی کوتاه‌تر است.',time:'۲ ساعت پیش'},
-  {sev:'md',t:'کانال با ریزش بالا',u:'کانال «بازار موبایل»',d:'۲۲٪ ریزش در ۴۸ ساعت؛ احتمال حذف دستی اعضا توسط مدیر کانال.',time:'۵ ساعت پیش'},
-  {sev:'md',t:'دعوت‌های مشکوک',u:'حسین کریمی',d:'۹ دعوت موفق از یک محدوده‌ی IP در یک ساعت؛ پاداش دعوت موقتاً نگه داشته شد.',time:'دیروز'}];
-let PK=[{c:500,b:0,p:29000,l:'',on:1},{c:1200,b:10,p:59000,l:'',on:1},{c:3000,b:20,p:139000,l:'پرفروش‌ترین',on:1},{c:7000,b:30,p:299000,l:'به‌صرفه',on:1},{c:15000,b:40,p:590000,l:'بسته‌ی حرفه‌ای',on:1}];
+  {sev:'hi',t:T('Multiple accounts on one device','چند حساب روی یک دستگاه'),u:T('Zahra Mousavi','زهرا موسوی'),d:T('Three Peyvand accounts signed in from the same device and joined the same channels.','۳ حساب پیوند از یک دستگاه وارد شده‌اند و همه روی کانال‌های یکسان عضو شده‌اند.'),time:T('12 minutes ago','۱۲ دقیقه پیش')},
+  {sev:'hi',t:T('Leaving after earning coins','خروج پس از دریافت سکه'),u:T('Amir Nouri','امیر نوری'),d:T('Left channels 18 times in the past 7 days, right after the coins were finalized.','۱۸ بار در ۷ روز گذشته بعد از قطعی شدن سکه از کانال خارج شده است.'),time:T('40 minutes ago','۴۰ دقیقه پیش')},
+  {sev:'md',t:T('Unusually fast task completion','سرعت غیرعادی انجام کار'),u:T('Mahdi Rezaei','مهدی رضایی'),d:T('40 tasks in under 2 minutes. The gaps between tasks are too short for a human.','۴۰ کار در کمتر از ۲ دقیقه؛ فاصله‌ی زمانی کارها از رفتار انسانی کوتاه‌تر است.'),time:T('2 hours ago','۲ ساعت پیش')},
+  {sev:'md',t:T('Channel with high member loss','کانال با ریزش بالا'),u:T('The “Mobile Market” channel','کانال «بازار موبایل»'),d:T('Lost 22% of its members in 48 hours. The channel admin may be removing members manually.','۲۲٪ ریزش در ۴۸ ساعت؛ احتمال حذف دستی اعضا توسط مدیر کانال.'),time:T('5 hours ago','۵ ساعت پیش')},
+  {sev:'md',t:T('Suspicious referrals','دعوت‌های مشکوک'),u:T('Hossein Karimi','حسین کریمی'),d:T('Nine successful referrals from one IP range within an hour. The referral rewards are on hold.','۹ دعوت موفق از یک محدوده‌ی IP در یک ساعت؛ پاداش دعوت موقتاً نگه داشته شد.'),time:T('Yesterday','دیروز')}];
+let PK=[{c:500,b:0,p:T(.99,29000),l:'',on:1},{c:1200,b:10,p:T(1.99,59000),l:'',on:1},{c:3000,b:20,p:T(4.99,139000),l:T('Best seller','پرفروش‌ترین'),on:1},{c:7000,b:30,p:T(9.99,299000),l:T('Best value','به‌صرفه'),on:1},{c:15000,b:40,p:T(19.99,590000),l:T('Pro pack','بسته‌ی حرفه‌ای'),on:1}];
 const SETS=[
-  {h:'پاداش‌ها',d:'سکه‌ای که کاربر برای هر کار می‌گیرد',f:[['سکه‌ی عضویت کانال','reward_ch',5,'سکه'],['سکه‌ی عضویت گروه','reward_gr',4,'سکه'],['سکه‌ی هر بازدید','reward_view',1,'سکه'],['جایزه‌ی دعوت','ref_bonus',100,'سکه'],['سهم از سکه‌گیری دوست','ref_share',10,'درصد']]},
-  {h:'هزینه‌ی سفارش',d:'سکه‌ای که از سفارش‌دهنده کم می‌شود',f:[['هزینه‌ی هر ممبر کانال','cost_ch',6,'سکه'],['هزینه‌ی هر ممبر گروه','cost_gr',5,'سکه'],['هزینه‌ی هر بازدید','cost_view',2,'سکه'],['حداقل سفارش ممبر','min_member',50,'نفر']]},
-  {h:'ضدتقلب',d:'قوانینی که جلوی سوءاستفاده را می‌گیرند',f:[['سقف کار روزانه‌ی هر کاربر','daily_cap',100,'کار'],['زمان قطعی شدن سکه','hold_hours',24,'ساعت'],['حداکثر حساب برای هر دستگاه','max_dev',1,'حساب'],['حداقل فاصله‌ی دو کار','min_gap',8,'ثانیه']]},
-  {h:'سیستم',d:'روشن و خاموش کردن بخش‌ها',t:[['ثبت‌نام کاربر جدید',1],['پرداخت درون‌برنامه‌ای (بازار و مایکت)',1],['درگاه بانکی نسخه‌ی وب',1],['حالت تعمیرات',0]]}];
+  {h:T('Rewards','پاداش‌ها'),d:T('Coins a user earns for each task','سکه‌ای که کاربر برای هر کار می‌گیرد'),f:[[T('Joining a channel','سکه‌ی عضویت کانال'),'reward_ch',5,T('coins','سکه')],[T('Joining a group','سکه‌ی عضویت گروه'),'reward_gr',4,T('coins','سکه')],[T('Each view','سکه‌ی هر بازدید'),'reward_view',1,T('coins','سکه')],[T('Referral bonus','جایزه‌ی دعوت'),'ref_bonus',100,T('coins','سکه')],[T('Share of a friend’s earnings','سهم از سکه‌گیری دوست'),'ref_share',10,T('%','درصد')]]},
+  {h:T('Order costs','هزینه‌ی سفارش'),d:T('Coins charged to the customer','سکه‌ای که از سفارش‌دهنده کم می‌شود'),f:[[T('Per channel member','هزینه‌ی هر ممبر کانال'),'cost_ch',6,T('coins','سکه')],[T('Per group member','هزینه‌ی هر ممبر گروه'),'cost_gr',5,T('coins','سکه')],[T('Per view','هزینه‌ی هر بازدید'),'cost_view',2,T('coins','سکه')],[T('Minimum member order','حداقل سفارش ممبر'),'min_member',50,T('people','نفر')]]},
+  {h:T('Fraud prevention','ضدتقلب'),d:T('Rules that prevent abuse','قوانینی که جلوی سوءاستفاده را می‌گیرند'),f:[[T('Daily task limit per user','سقف کار روزانه‌ی هر کاربر'),'daily_cap',100,T('tasks','کار')],[T('Coin hold period','زمان قطعی شدن سکه'),'hold_hours',24,T('hours','ساعت')],[T('Maximum accounts per device','حداکثر حساب برای هر دستگاه'),'max_dev',1,T('accounts','حساب')],[T('Minimum time between tasks','حداقل فاصله‌ی دو کار'),'min_gap',8,T('sec','ثانیه')]]},
+  {h:T('System','سیستم'),d:T('Turn features on or off','روشن و خاموش کردن بخش‌ها'),t:[[T('New user sign-ups','ثبت‌نام کاربر جدید'),1],[T('In-app billing (Cafe Bazaar and Myket)','پرداخت درون‌برنامه‌ای (بازار و مایکت)'),1],[T('Bank payment gateway on the web','درگاه بانکی نسخه‌ی وب'),1],[T('Maintenance mode','حالت تعمیرات'),0]]}];
 
 /* ---------- nav ---------- */
-const PAGES=[['dash','داشبورد','grid'],['orders','سفارش‌ها','send'],['users','کاربران','users'],['fraud','گزارش‌های تقلب','alert'],['packs','بسته‌های سکه','bag'],['settings','تنظیمات','set']];
+const PAGES=[['dash',T('Dashboard','داشبورد'),'grid'],['orders',T('Orders','سفارش‌ها'),'send'],['users',T('Users','کاربران'),'users'],['fraud',T('Fraud reports','گزارش‌های تقلب'),'alert'],['packs',T('Coin packs','بسته‌های سکه'),'bag'],['settings',T('Settings','تنظیمات'),'set']];
 function nav(){$('.js-nav').innerHTML=PAGES.map(([k,t,i])=>`<button class="nav ${k===cur?'on':''}" data-go="${k}">${ic(i)}${t}${k==='fraud'&&FR.length?`<span class="cnt">${fa(FR.length)}</span>`:''}</button>`).join('')}
 let cur='dash';
 function go(k){cur=k;$$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+k));$('.js-title').textContent=PAGES.find(p=>p[0]===k)[1];nav();window.scrollTo({top:0});if(k==='dash')drawSales()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go)}});
 
 /* ---------- dashboard ---------- */
-function kpis(){const K=[['کاربران فعال امروز','۱۲٬۴۸۰','',8.2,'users','#6352f5'],['سفارش‌های امروز','۳۸۶','',12.4,'send','#0f9e8e'],['فروش امروز','۴۸٫۶','میلیون تومان',5.1,'bag','#e8830c'],['سکه‌ی در انتظار قطعی','۹۲٬۳۰۰','',-3.4,'clock','#0ea5e9']];
-  $('.js-kpis').innerHTML=K.map(([l,v,u,d,i,c])=>`<div class="card kpi"><div class="l"><span style="background:${c}17;color:${c}">${ic(i)}</span>${l}</div><div class="v">${v} <small>${u}</small></div><span class="delta ${d>0?'up':'down'}">${ic(d>0?'up':'down','xs')}${fa(Math.abs(d))}٪</span><span>نسبت به دیروز</span></div>`).join('')}
+function kpis(){const K=[[T('Active users today','کاربران فعال امروز'),fa(12480),'',8.2,'users','#6352f5'],[T('Orders today','سفارش‌های امروز'),fa(386),'',12.4,'send','#0f9e8e'],[T('Sales today','فروش امروز'),T('$48.6K','۴۸٫۶'),T('','میلیون تومان'),5.1,'bag','#e8830c'],[T('Coins on hold','سکه‌ی در انتظار قطعی'),fa(92300),'',-3.4,'clock','#0ea5e9']];
+  $('.js-kpis').innerHTML=K.map(([l,v,u,d,i,c])=>`<div class="card kpi"><div class="l"><span style="background:${c}17;color:${c}">${ic(i)}</span>${l}</div><div class="v">${v} <small>${u}</small></div><span class="delta ${d>0?'up':'down'}">${ic(d>0?'up':'down','xs')}${fa(Math.abs(d))}${T('%','٪')}</span><span>${T('vs. yesterday','نسبت به دیروز')}</span></div>`).join('')}
 const SALES=(()=>{const a=[];let v=30;for(let i=0;i<30;i++){v+= (rnd()-.4)*4.2;v=Math.max(22,Math.min(52,v));a.push(+v.toFixed(1))}a[29]=48.6;return a})();
 let range=14;
 function drawSales(){const box=$('#sales');const W=box.clientWidth,H=250,pl=34,pr=8,pt=12,pb=28;if(!W)return;const d=SALES.slice(-range),n=d.length;
   const max=Math.ceil(Math.max(...d)/10)*10,min=Math.max(0,Math.floor(Math.min(...d)/10)*10-10),ticks=(max-min)/10;
   const x=i=>pl+(W-pl-pr)*(n===1?0:i/(n-1)),y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
   const days=Array.from({length:n},(_,i)=>{const dt=new Date();dt.setDate(dt.getDate()-(n-1-i));return dt});
-  const fmt=dt=>dt.toLocaleDateString('fa-IR',{day:'numeric',month:'short'});
+  const fmt=dt=>dt.toLocaleDateString(T('en-US','fa-IR'),{day:'numeric',month:'short'});
   let g='';for(let k=0;k<=ticks;k++){const v=min+(max-min)*k/ticks,yy=y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--grid)" stroke-width="1"/><text x="${pl-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--faint)">${fa(Math.round(v))}</text>`}
   const every=n>14?5:n>7?2:1;let xl='';days.forEach((dt,i)=>{if((n-1-i)%every===0)xl+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--faint)">${fmt(dt)}</text>`});
   const line=d.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
   const area=line+`L${x(n-1)} ${H-pb}L${x(0)} ${H-pb}Z`;
   box.querySelector('svg')&&box.querySelector('svg').remove();
-  box.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}" height="${H}" style="direction:ltr" role="img" aria-label="نمودار فروش سکه در ${fa(n)} روز اخیر"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b50e6" stop-opacity=".18"/><stop offset="1" stop-color="#5b50e6" stop-opacity="0"/></linearGradient></defs>
+  box.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}" height="${H}" style="direction:ltr" role="img" aria-label="${T('Coin sales chart for the last ','نمودار فروش سکه در ')}${fa(n)}${T(' days',' روز اخیر')}"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b50e6" stop-opacity=".18"/><stop offset="1" stop-color="#5b50e6" stop-opacity="0"/></linearGradient></defs>
     ${g}${xl}<path d="${area}" fill="url(#ag)"/><path d="${line}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="${x(n-1)}" cy="${y(d[n-1])}" r="5" fill="var(--s1)" stroke="#fff" stroke-width="2"/>
-    <text x="${x(n-1)-8}" y="${y(d[n-1])-12}" text-anchor="end" font-size="12" font-weight="800" fill="var(--text)">${fa(d[n-1])}</text>
+    <text x="${x(n-1)-8}" y="${y(d[n-1])-12}" text-anchor="end" font-size="12" font-weight="800" fill="var(--text)">${T(`$${d[n-1]}K`,fa(d[n-1]))}</text>
     <g class="hov" style="display:none"><line class="hl" y1="${pt}" y2="${H-pb}" stroke="var(--faint)" stroke-dasharray="3 3"/><circle class="hc" r="5" fill="var(--s1)" stroke="#fff" stroke-width="2"/></g>
     <rect x="${pl}" y="0" width="${W-pl-pr}" height="${H-pb}" fill="transparent" class="hit"/></svg>`);
   const svg=box.querySelector('svg'),hov=svg.querySelector('.hov'),tip=$('#tip');
   const move=ev=>{const r=svg.getBoundingClientRect(),px=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;let i=Math.round((px-pl)/(W-pl-pr)*(n-1));i=Math.max(0,Math.min(n-1,i));
     hov.style.display='';hov.querySelector('.hl').setAttribute('x1',x(i));hov.querySelector('.hl').setAttribute('x2',x(i));hov.querySelector('.hc').setAttribute('cx',x(i));hov.querySelector('.hc').setAttribute('cy',y(d[i]));
-    tip.innerHTML=`${days[i].toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long'})}<br><b>${fa(d[i])}</b> میلیون تومان`;tip.style.left=Math.max(70,Math.min(W-70,x(i)))+'px';tip.style.top=y(d[i])+'px';tip.classList.add('on')};
+    tip.innerHTML=`${days[i].toLocaleDateString(T('en-US','fa-IR'),{weekday:'long',day:'numeric',month:'long'})}<br>${T(`<b>$${d[i]}K</b>`,`<b>${fa(d[i])}</b> میلیون تومان`)}`;tip.style.left=Math.max(70,Math.min(W-70,x(i)))+'px';tip.style.top=y(d[i])+'px';tip.classList.add('on')};
   const leave=()=>{hov.style.display='none';tip.classList.remove('on')};
   const hit=svg.querySelector('.hit');hit.addEventListener('mousemove',move);hit.addEventListener('touchmove',move,{passive:true});hit.addEventListener('mouseleave',leave);hit.addEventListener('touchend',leave)}
 $('.js-rt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;range=+b.dataset.r;$$('.js-rt button').forEach(x=>x.classList.toggle('on',x===b));drawSales()});
 window.addEventListener('resize',()=>{clearTimeout(window._r);window._r=setTimeout(drawSales,120)});
 
 const stc=s=>{const [c,t,i]=STS[s];return `<span class="st ${c}">${ic(i)}${t}</span>`};
-const prog=o=>`<div class="prog"><div class="b"><i style="width:${o.done/o.qty*100}%;background:var(--${o.type==='view'?'s2':o.type==='group'?'s3':'s1'})"></i></div><small>${fa(Math.round(o.done/o.qty*100))}٪</small></div>`;
+const prog=o=>`<div class="prog"><div class="b"><i style="width:${o.done/o.qty*100}%;background:var(--${o.type==='view'?'s2':o.type==='group'?'s3':'s1'})"></i></div><small>${fa(Math.round(o.done/o.qty*100))}${T('%','٪')}</small></div>`;
 function recent(){$('.js-recent').innerHTML=ORD.slice(0,5).map((o,i)=>`<tr data-oid="${o.id}"><td><div class="who">${av(o.ch,i)}<div><b>${o.ch}</b><small>${o.t}</small></div></div></td><td>${TL[o.type]}</td><td>${prog(o)}</td><td>${stc(o.st)}</td></tr>`).join('')}
-function fraudMini(){$('.js-fraudmini').innerHTML=FR.length?FR.slice(0,3).map(f=>`<div class="fact" style="align-items:flex-start;gap:10px"><span style="display:flex;gap:10px;align-items:flex-start"><span class="sev ${f.sev}">${f.sev==='hi'?'جدی':'هشدار'}</span><span><b style="display:block;font-size:13.5px">${f.t}</b><small>${f.u}</small></span></span><small>${f.time}</small></div>`).join(''):`<div class="empty">${ic('shield')}<br>هشداری برای بررسی نیست.</div>`}
+function fraudMini(){$('.js-fraudmini').innerHTML=FR.length?FR.slice(0,3).map(f=>`<div class="fact" style="align-items:flex-start;gap:10px"><span style="display:flex;gap:10px;align-items:flex-start"><span class="sev ${f.sev}">${f.sev==='hi'?T('Critical','جدی'):T('Warning','هشدار')}</span><span><b style="display:block;font-size:13.5px">${f.t}</b><small>${f.u}</small></span></span><small>${f.time}</small></div>`).join(''):`<div class="empty">${ic('shield')}<br>${T('No alerts to review.','هشداری برای بررسی نیست.')}</div>`}
 
 /* ---------- orders ---------- */
 let of='all',oq='';
-function orders(){const F=[['all','همه'],['run','در حال انجام'],['q','در صف'],['pause','متوقف'],['done','تکمیل شده']];
-  $('.js-ofilters').innerHTML=F.map(([k,t])=>`<button class="chip ${of===k?'on':''}" data-of="${k}">${t} <span style="opacity:.6">${fa(k==='all'?ORD.length:ORD.filter(o=>o.st===k).length)}</span></button>`).join('')+`<label class="search">${ic('search','sm')}<input class="js-oq" placeholder="جستجوی کانال یا کد" value="${oq}"></label>`;
+function orders(){const F=[['all',T('All','همه')],['run',T('In progress','در حال انجام')],['q',T('Queued','در صف')],['pause',T('Paused','متوقف')],['done',T('Completed','تکمیل شده')]];
+  $('.js-ofilters').innerHTML=F.map(([k,t])=>`<button class="chip ${of===k?'on':''}" data-of="${k}">${t} <span style="opacity:.6">${fa(k==='all'?ORD.length:ORD.filter(o=>o.st===k).length)}</span></button>`).join('')+`<label class="search">${ic('search','sm')}<input class="js-oq" placeholder="${T('Search by channel or number','جستجوی کانال یا کد')}" value="${oq}"></label>`;
   const L=ORD.filter(o=>(of==='all'||o.st===of)&&(!oq||o.ch.includes(oq)||String(o.id).includes(oq)||fa(o.id).includes(oq)));
-  $('.js-orders').innerHTML=L.length?L.map((o,i)=>`<tr data-oid="${o.id}"><td><b>${String(o.id).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}</b></td><td><div class="who">${av(o.ch,i)}<div><b>${o.ch}</b><small>${o.type==='group'?'گروه':o.type==='view'?'پست‌های کانال':'کانال عمومی'}</small></div></div></td><td>${o.by}</td><td>${TL[o.type]}</td><td>${fa(o.qty)}</td><td>${prog(o)}</td><td>${stc(o.st)}</td><td><small style="color:var(--muted)">${o.t}</small></td>
-    <td>${o.st==='run'||o.st==='q'?`<button class="btn btn-g" data-oact="pause" data-id="${o.id}">${ic('pause','sm')}توقف</button>`:o.st==='pause'?`<button class="btn btn-ok" data-oact="play" data-id="${o.id}">${ic('play','sm')}ادامه</button>`:`<button class="btn btn-g" data-oact="info" data-id="${o.id}">${ic('eye','sm')}گزارش</button>`}</td></tr>`).join(''):`<tr><td colspan="9" class="empty">سفارشی با این مشخصات پیدا نشد.</td></tr>`}
+  $('.js-orders').innerHTML=L.length?L.map((o,i)=>`<tr data-oid="${o.id}"><td><b>${fd(o.id)}</b></td><td><div class="who">${av(o.ch,i)}<div><b>${o.ch}</b><small>${o.type==='group'?T('Group','گروه'):o.type==='view'?T('Channel posts','پست‌های کانال'):T('Public channel','کانال عمومی')}</small></div></div></td><td>${o.by}</td><td>${TL[o.type]}</td><td>${fa(o.qty)}</td><td>${prog(o)}</td><td>${stc(o.st)}</td><td><small style="color:var(--muted)">${o.t}</small></td>
+    <td>${o.st==='run'||o.st==='q'?`<button class="btn btn-g" data-oact="pause" data-id="${o.id}">${ic('pause','sm')}${T('Pause','توقف')}</button>`:o.st==='pause'?`<button class="btn btn-ok" data-oact="play" data-id="${o.id}">${ic('play','sm')}${T('Resume','ادامه')}</button>`:`<button class="btn btn-g" data-oact="info" data-id="${o.id}">${ic('eye','sm')}${T('Report','گزارش')}</button>`}</td></tr>`).join(''):`<tr><td colspan="9" class="empty">${T('No orders match your search.','سفارشی با این مشخصات پیدا نشد.')}</td></tr>`}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-of]');if(f){of=f.dataset.of;orders();return}
   const a=e.target.closest('[data-oact]');if(!a)return;const o=ORD.find(x=>x.id===+a.dataset.id);
-  if(a.dataset.oact==='pause'){o.st='pause';toast(`سفارش ${fd(o.id)} متوقف شد`,'pause')}else if(a.dataset.oact==='play'){o.st='run';toast(`سفارش ${fd(o.id)} دوباره فعال شد`,'play')}else{toast(`گزارش سفارش ${fd(o.id)}: ${fa(o.qty)} ${TL[o.type]} تحویل شد`,'check')}
+  if(a.dataset.oact==='pause'){o.st='pause';toast(T(`Order ${o.id} has been paused`,`سفارش ${fd(o.id)} متوقف شد`),'pause')}else if(a.dataset.oact==='play'){o.st='run';toast(T(`Order ${o.id} has been resumed`,`سفارش ${fd(o.id)} دوباره فعال شد`),'play')}else{toast(T(`Order ${o.id}: ${fa(o.qty)} ${TL[o.type].toLowerCase()} delivered`,`گزارش سفارش ${fd(o.id)}: ${fa(o.qty)} ${TL[o.type]} تحویل شد`),'check')}
   orders();recent()});
 document.addEventListener('input',e=>{if(e.target.classList.contains('js-oq')){oq=e.target.value.trim();const pos=e.target.selectionStart;orders();const i=$('.js-oq');i.focus();i.setSelectionRange(pos,pos)}
   if(e.target.classList.contains('js-uq')){uq=e.target.value.trim();const pos=e.target.selectionStart;users();const i=$('.js-uq');i.focus();i.setSelectionRange(pos,pos)}});
 
 /* ---------- users ---------- */
 let uf='all',uq='';
-function users(){const F=[['all','همه'],['act','فعال'],['ban','مسدود'],['low','اعتماد پایین']];
-  $('.js-ufilters').innerHTML=F.map(([k,t])=>`<button class="chip ${uf===k?'on':''}" data-uf="${k}">${t}</button>`).join('')+`<label class="search">${ic('search','sm')}<input class="js-uq" placeholder="نام یا شناسه" value="${uq}"></label>`;
+function users(){const F=[['all',T('All','همه')],['act',T('Active','فعال')],['ban',T('Suspended','مسدود')],['low',T('Low trust','اعتماد پایین')]];
+  $('.js-ufilters').innerHTML=F.map(([k,t])=>`<button class="chip ${uf===k?'on':''}" data-uf="${k}">${t}</button>`).join('')+`<label class="search">${ic('search','sm')}<input class="js-uq" placeholder="${T('Name or ID','نام یا شناسه')}" value="${uq}"></label>`;
   const L=USR.filter(u=>(uf==='all'||(uf==='ban'&&u.ban)||(uf==='act'&&!u.ban)||(uf==='low'&&u.trust<60))&&(!uq||u.n.includes(uq)||String(u.id).includes(uq)));
-  $('.js-users').innerHTML=L.length?L.map((u,i)=>{const tc=u.trust>=80?'var(--ok)':u.trust>=60?'var(--warn)':'var(--bad)';return `<tr><td><div class="who">${av(u.n,i+2)}<div><b>${u.n}</b><small>شناسه <span class="ltr">${fa(u.id).replace(/٬/g,'')}</span></small></div></div></td>
-    <td><span class="ltr">${u.ph}</span></td><td><b>${fa(u.coins)}</b></td><td><div class="trust"><div class="b"><i style="width:${u.trust}%;background:${tc}"></i></div><small>${fa(u.trust)}</small></div></td><td>${fa(u.today)} از ${fa(100)}</td>
-    <td>${u.dev>1?`<span class="sev hi">${ic('phone','xs')}${fa(u.dev)} حساب</span>`:'<small style="color:var(--muted)">۱ حساب</small>'}</td><td>${u.ban?'<span class="st st-ban">'+ic('ban')+'مسدود</span>':'<span class="st st-act">'+ic('check')+'فعال</span>'}</td>
-    <td>${u.ban?`<button class="btn btn-ok" data-uact="unban" data-id="${u.id}">رفع مسدودی</button>`:`<button class="btn btn-d" data-uact="ban" data-id="${u.id}">${ic('ban','sm')}مسدود کردن</button>`}</td></tr>`}).join(''):`<tr><td colspan="8" class="empty">کاربری پیدا نشد.</td></tr>`}
+  $('.js-users').innerHTML=L.length?L.map((u,i)=>{const tc=u.trust>=80?'var(--ok)':u.trust>=60?'var(--warn)':'var(--bad)';return `<tr><td><div class="who">${av(u.n,i+2)}<div><b>${u.n}</b><small>${T('ID ','شناسه ')}<span class="ltr">${fa(u.id).replace(/[٬,]/g,'')}</span></small></div></div></td>
+    <td><span class="ltr">${u.ph}</span></td><td><b>${fa(u.coins)}</b></td><td><div class="trust"><div class="b"><i style="width:${u.trust}%;background:${tc}"></i></div><small>${fa(u.trust)}</small></div></td><td>${fa(u.today)}${T(' of ',' از ')}${fa(100)}</td>
+    <td>${u.dev>1?`<span class="sev hi">${ic('phone','xs')}${fa(u.dev)}${T(' accounts',' حساب')}</span>`:'<small style="color:var(--muted)">'+T('1 account','۱ حساب')+'</small>'}</td><td>${u.ban?'<span class="st st-ban">'+ic('ban')+T('Suspended','مسدود')+'</span>':'<span class="st st-act">'+ic('check')+T('Active','فعال')+'</span>'}</td>
+    <td>${u.ban?`<button class="btn btn-ok" data-uact="unban" data-id="${u.id}">${T('Reinstate','رفع مسدودی')}</button>`:`<button class="btn btn-d" data-uact="ban" data-id="${u.id}">${ic('ban','sm')}${T('Suspend','مسدود کردن')}</button>`}</td></tr>`}).join(''):`<tr><td colspan="8" class="empty">${T('No users found.','کاربری پیدا نشد.')}</td></tr>`}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-uf]');if(f){uf=f.dataset.uf;users();return}
-  const a=e.target.closest('[data-uact]');if(!a)return;const u=USR.find(x=>x.id===+a.dataset.id);u.ban=a.dataset.uact==='ban';toast(u.ban?`${u.n} مسدود شد`:`مسدودی ${u.n} برداشته شد`,u.ban?'ban':'check');users()});
+  const a=e.target.closest('[data-uact]');if(!a)return;const u=USR.find(x=>x.id===+a.dataset.id);u.ban=a.dataset.uact==='ban';toast(u.ban?`${u.n}${T(' has been suspended',' مسدود شد')}`:T(`${u.n} has been reinstated`,`مسدودی ${u.n} برداشته شد`),u.ban?'ban':'check');users()});
 
 /* ---------- fraud ---------- */
 function fraud(){$('.js-fraud').innerHTML=FR.length?FR.map((f,i)=>`<div class="card fr" data-fi="${i}"><div class="fi" style="background:${f.sev==='hi'?'var(--bad-soft)':'var(--warn-soft)'};color:${f.sev==='hi'?'var(--bad)':'var(--warn)'}">${ic('alert')}</div>
-  <div class="body"><b>${f.t}</b><p>${f.d}</p><div class="meta"><span class="sev ${f.sev}">${f.sev==='hi'?ic('alert','xs')+'جدی':ic('alert','xs')+'هشدار'}</span><span>${f.u}</span><span>${f.time}</span></div></div>
-  <div class="acts"><button class="btn btn-d" data-fact="ban" data-i="${i}">${ic('ban','sm')}مسدود کردن</button><button class="btn btn-s" data-fact="coin" data-i="${i}">${ic('coins','sm')}کسر سکه</button><button class="btn btn-g" data-fact="ok" data-i="${i}">نادیده گرفتن</button></div></div>`).join('')
-  :`<div class="card empty">${ic('shield')}<br><b>همه‌ی گزارش‌ها بررسی شد.</b><br>سیستم ضدتقلب به‌طور خودکار رفتارهای مشکوک را این‌جا نشان می‌دهد.</div>`}
+  <div class="body"><b>${f.t}</b><p>${f.d}</p><div class="meta"><span class="sev ${f.sev}">${f.sev==='hi'?ic('alert','xs')+T('Critical','جدی'):ic('alert','xs')+T('Warning','هشدار')}</span><span>${f.u}</span><span>${f.time}</span></div></div>
+  <div class="acts"><button class="btn btn-d" data-fact="ban" data-i="${i}">${ic('ban','sm')}${T('Suspend','مسدود کردن')}</button><button class="btn btn-s" data-fact="coin" data-i="${i}">${ic('coins','sm')}${T('Deduct coins','کسر سکه')}</button><button class="btn btn-g" data-fact="ok" data-i="${i}">${T('Dismiss','نادیده گرفتن')}</button></div></div>`).join('')
+  :`<div class="card empty">${ic('shield')}<br><b>${T('All reports have been reviewed.','همه‌ی گزارش‌ها بررسی شد.')}</b><br>${T('The fraud prevention system automatically flags suspicious activity here.','سیستم ضدتقلب به‌طور خودکار رفتارهای مشکوک را این‌جا نشان می‌دهد.')}</div>`}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-fact]');if(!a)return;const i=+a.dataset.i,f=FR[i],card=a.closest('.fr');
-  const msg={ban:`${f.u} مسدود شد`,coin:`سکه‌های مشکوک ${f.u} کسر شد`,ok:'گزارش بسته شد'}[a.dataset.fact];card.classList.add('gone');
+  const msg={ban:`${f.u}${T(' has been suspended',' مسدود شد')}`,coin:T(`Suspicious coins have been deducted from ${f.u}`,`سکه‌های مشکوک ${f.u} کسر شد`),ok:T('Report dismissed','گزارش بسته شد')}[a.dataset.fact];card.classList.add('gone');
   setTimeout(()=>{FR.splice(i,1);fraud();fraudMini();nav()},350);toast(msg,a.dataset.fact==='ok'?'check':'shield')});
 
 /* ---------- packs ---------- */
 function packs(){$('.js-packs').innerHTML=PK.map((p,i)=>`<tr><td><input class="inp num" data-pk="${i}" data-f="c" value="${p.c}" inputmode="numeric"></td><td><input class="inp num" style="width:80px" data-pk="${i}" data-f="b" value="${p.b}" inputmode="numeric"></td><td><input class="inp num" style="width:130px" data-pk="${i}" data-f="p" value="${p.p}" inputmode="numeric"></td>
-  <td><b class="js-tot${i}">${fa(Math.round(p.c*(1+p.b/100)))}</b></td><td><input class="inp" style="width:150px" data-pk="${i}" data-f="l" value="${p.l}" placeholder="بدون برچسب"></td><td><button class="switch ${p.on?'on':''}" data-pks="${i}" aria-label="فعال"></button></td><td><button class="btn btn-g" data-pkd="${i}" aria-label="حذف">${ic('trash','sm')}</button></td></tr>`).join('')}
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.pk===undefined)return;const p=PK[+t.dataset.pk];p[t.dataset.f]=t.dataset.f==='l'?t.value:+t.value.replace(/[^\d]/g,'')||0;const el=$('.js-tot'+t.dataset.pk);if(el)el.textContent=fa(Math.round(p.c*(1+p.b/100)))});
+  <td><b class="js-tot${i}">${fa(Math.round(p.c*(1+p.b/100)))}</b></td><td><input class="inp" style="width:150px" data-pk="${i}" data-f="l" value="${p.l}" placeholder="${T('No label','بدون برچسب')}"></td><td><button class="switch ${p.on?'on':''}" data-pks="${i}" aria-label="${T('Active','فعال')}"></button></td><td><button class="btn btn-g" data-pkd="${i}" aria-label="${T('Delete','حذف')}">${ic('trash','sm')}</button></td></tr>`).join('')}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.pk===undefined)return;const p=PK[+t.dataset.pk];p[t.dataset.f]=t.dataset.f==='l'?t.value:+t.value.replace(/[^\d.]/g,'')||0;const el=$('.js-tot'+t.dataset.pk);if(el)el.textContent=fa(Math.round(p.c*(1+p.b/100)))});
 document.addEventListener('click',e=>{const s=e.target.closest('[data-pks]');if(s){PK[+s.dataset.pks].on^=1;s.classList.toggle('on');return}
-  const d=e.target.closest('[data-pkd]');if(d){PK.splice(+d.dataset.pkd,1);packs();toast('بسته حذف شد','trash');return}
-  if(e.target.closest('.js-addpack')){PK.push({c:1000,b:0,p:49000,l:'',on:1});packs();toast('بسته‌ی جدید اضافه شد')}
-  if(e.target.closest('.js-save')){toast(cur==='packs'?'بسته‌ها ذخیره و در اپ منتشر شد':'تنظیمات ذخیره شد')}
-  if(e.target.closest('.js-reset')){sets();toast('تنظیمات به حالت قبل برگشت','clock')}
+  const d=e.target.closest('[data-pkd]');if(d){PK.splice(+d.dataset.pkd,1);packs();toast(T('Pack deleted','بسته حذف شد'),'trash');return}
+  if(e.target.closest('.js-addpack')){PK.push({c:1000,b:0,p:T(1.49,49000),l:'',on:1});packs();toast(T('New pack added','بسته‌ی جدید اضافه شد'))}
+  if(e.target.closest('.js-save')){toast(cur==='packs'?T('Packs saved and published to the app','بسته‌ها ذخیره و در اپ منتشر شد'):T('Settings saved','تنظیمات ذخیره شد'))}
+  if(e.target.closest('.js-reset')){sets();toast(T('Settings have been reset','تنظیمات به حالت قبل برگشت'),'clock')}
   const sw=e.target.closest('[data-sw]');if(sw){sw.classList.toggle('on')}});
 
 /* ---------- settings ---------- */
@@ -343,7 +372,9 @@ setInterval(()=>{ORD.forEach(o=>{if(o.st!=='run')return;o.done=Math.min(o.qty,o.
 $('.js-gsearch').addEventListener('keydown',e=>{if(e.key==='Enter'){oq=e.target.value.trim();of='all';go('orders');orders()}});
 
 /* init */
-{const P=Object.fromEntries(new Intl.DateTimeFormat('fa-IR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date()).map(x=>[x.type,x.value]));$('.js-date').textContent=`${P.weekday} ${P.day} ${P.month} ${P.year}`}
+applyText();$('#langBtn').onclick=()=>{switchLang();location.reload()};
+if(lang==='en')$('.js-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+else{const P=Object.fromEntries(new Intl.DateTimeFormat('fa-IR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date()).map(x=>[x.type,x.value]));$('.js-date').textContent=`${P.weekday} ${P.day} ${P.month} ${P.year}`}
 nav();kpis();recent();fraudMini();orders();users();fraud();packs();sets();
 document.fonts.ready.then(drawSales);drawSales();
 </script>
